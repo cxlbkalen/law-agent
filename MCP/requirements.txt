@@ -1,0 +1,12 @@
+# mcpkit 内核只用 Python 标准库，本文件是「接进 LangGraph」时才需要的可选依赖。
+# 安装：pip install -r requirements.txt
+#
+# 只调工具、不进 Agent：
+#   什么都不用装，直接 python -m mcpkit ping
+
+# 把 MCP 工具转成 BaseTool / StructuredTool（mcpkit.langgraph_adapter）
+langchain-core>=1.0
+# ReAct Agent、ToolNode、StateGraph
+langgraph>=1.0
+# 示例 agent 用的 LLM 客户端；用其它兼容 OpenAI 协议的模型也装它，只改 base_url
+langchain-openai>=0.3

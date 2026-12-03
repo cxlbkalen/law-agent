@@ -1,0 +1,39 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, fontFamily: 'Source Han Sans SC, Microsoft YaHei, sans-serif' }}>
+  <Box style={{ position: 'relative', width: '100%', height: '100%' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 12, background: '#0E3F8C' }} />
+    <Box style={{ position: 'absolute', top: 12, left: 0, width: 1280, height: 5, background: '#FFC107' }} />
+
+    <Box style={{ position: 'absolute', top: 170, left: 0, width: 1280, alignItems: 'center', flexDirection: 'column' }}>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 28 }}>
+        <Box style={{ width: 92, height: 1, background: '#D6DCE5' }} />
+        <Text style={{ fontSize: 96, color: '#0E3F8C', fontWeight: 'bold' }}>谢谢</Text>
+        <Box style={{ width: 92, height: 1, background: '#D6DCE5' }} />
+      </Box>
+      <Text style={{ fontSize: 28, color: '#1E4FA8', fontWeight: 'bold', marginTop: 18 }}>法律咨询 Agent</Text>
+      <Text style={{ fontSize: 18, color: '#4A5568', marginTop: 12 }}>高可信 · 懂流程 · 有边界的垂直法律咨询智能体</Text>
+      <Text style={{ fontSize: 16, color: '#8B97A8', marginTop: 14, fontFamily: 'Times New Roman, serif', fontStyle: 'italic' }}>A High-Trust Vertical Legal Consultation Agent</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 404, left: 0, width: 1280, height: 150 }}>
+      <svg width={1280} height={150} viewBox='0 0 1280 150'>
+        <line x1="340" y1="75" x2="940" y2="75" stroke="#D6DCE5" strokeWidth="1" />
+        <rect x="448" y="49" width="384" height="52" rx="26" fill="#F0F5FC" stroke="#1E4FA8" strokeWidth="1.5" />
+        <circle cx="486" cy="75" r="7" fill="#1E4FA8" />
+        <circle cx="640" cy="75" r="7" fill="#0E3F8C" />
+        <circle cx="794" cy="75" r="7" fill="#3D7BD9" />
+        <line x1="493" y1="75" x2="633" y2="75" stroke="#9FB8DA" strokeWidth="1.5" />
+        <line x1="647" y1="75" x2="787" y2="75" stroke="#9FB8DA" strokeWidth="1.5" />
+        <text x="640" y="36" textAnchor="middle" fill="#8B97A8" fontSize="13" fontFamily="Microsoft YaHei, sans-serif">用户提问 → 法条检索 → 有出处的答复</text>
+      </svg>
+    </Box>
+
+    <Box style={{ position: 'absolute', bottom: 62, left: 0, width: 1280, alignItems: 'center', flexDirection: 'column', gap: 8 }}>
+      <Text style={{ fontSize: 17, color: '#1A2230', fontWeight: 'bold' }}>智能宇宙 · 石智宇 · 刘沐宇</Text>
+      <Text style={{ fontSize: 15, color: '#8B97A8' }}>第六届厦门大学人工智能挑战赛　·　2026-10-30</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', bottom: 20, left: 0, width: 1280, alignItems: 'center' }}>
+      <Text style={{ fontSize: 13, color: '#B0BAC8' }}>无出处，不回答</Text>
+    </Box>
+  </Box>
+</Slide>

@@ -1,0 +1,76 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, fontFamily: 'Source Han Sans SC, Microsoft YaHei, sans-serif' }}>
+  <Box style={{ position: 'relative', width: '100%', height: '100%' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 92, background: '#0E3F8C' }} />
+    <Box style={{ position: 'absolute', top: 30, left: 64, flexDirection: 'row', alignItems: 'center', gap: 18 }}>
+      <Text style={{ fontSize: 34, color: '#FFFFFF', fontWeight: 'bold' }}>核心方案总览</Text>
+      <Box style={{ width: 2, height: 34, background: '#5B8FD6' }} />
+      <Text style={{ fontSize: 17, color: '#B9D2F0' }}>可信机制前置的四层架构</Text>
+    </Box>
+    <Box style={{ position: 'absolute', top: 68, right: 64 }}>
+      <Text style={{ fontSize: 15, color: '#9FC0EA' }}>02 / 技术方案</Text>
+    </Box>
+
+    <Text style={{ position: 'absolute', top: 110, left: 64, width: 1152, fontSize: 19, color: '#4A5568', lineHeight: 1.5 }}>把「可信」写进架构每一层——从入口的内容安全，到检索的有出处，再到裁决由代码复算，任何环节失败都降级为「更弱但可用」的结果。</Text>
+
+    <Box style={{ position: 'absolute', top: 158, left: 64, width: 720, height: 470 }}>
+      <svg width={720} height={470} viewBox='0 0 720 470'>
+        <defs>
+          <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+            <path d="M1 1L7 4.5L1 8" fill="none" stroke="#3D7BD9" strokeWidth="1.6" />
+          </marker>
+        </defs>
+        <rect x="10" y="10" width="700" height="96" rx="12" fill="#0E3F8C" />
+        <text x="34" y="42" fill="#FFFFFF" fontSize="20" fontFamily="Microsoft YaHei, sans-serif" fontWeight="bold">① 用户输入层</text>
+        <text x="34" y="70" fill="#B9D2F0" fontSize="15" fontFamily="Microsoft YaHei, sans-serif">多格式接入 · 归一化 · 内容安全(一次判6类) · 跨轮去重</text>
+        <text x="34" y="92" fill="#8FB6E8" fontSize="13" fontFamily="Microsoft YaHei, sans-serif">「图片文字也要过安检」——视觉在安全之前</text>
+
+        <line x1="360" y1="106" x2="360" y2="128" stroke="#3D7BD9" strokeWidth="2" markerEnd="url(#ar)" />
+
+        <rect x="10" y="132" width="700" height="96" rx="12" fill="#1E4FA8" />
+        <text x="34" y="164" fill="#FFFFFF" fontSize="20" fontFamily="Microsoft YaHei, sans-serif" fontWeight="bold">② 检索层（LAW_RAG）</text>
+        <text x="34" y="192" fill="#CFE0F6" fontSize="15" fontFamily="Microsoft YaHei, sans-serif">三库分离 · 八阶段链路 · 条级重排 · 引用可溯源</text>
+        <text x="34" y="214" fill="#9FC0EA" fontSize="13" fontFamily="Microsoft YaHei, sans-serif">「无出处，不回答」——每条建议附带法条与条号</text>
+
+        <line x1="360" y1="228" x2="360" y2="250" stroke="#3D7BD9" strokeWidth="2" markerEnd="url(#ar)" />
+
+        <rect x="10" y="254" width="700" height="96" rx="12" fill="#3D7BD9" />
+        <text x="34" y="286" fill="#FFFFFF" fontSize="20" fontFamily="Microsoft YaHei, sans-serif" fontWeight="bold">③ 编排层（orchestration）</text>
+        <text x="34" y="314" fill="#E3EEFB" fontSize="15" fontFamily="Microsoft YaHei, sans-serif">规划—执行—校验 · 单场景直答 · 对抗辩论 · 出口终检</text>
+        <text x="34" y="336" fill="#C4DBF5" fontSize="13" fontFamily="Microsoft YaHei, sans-serif">「裁决交给代码」——触发/引用/置信度全是可复算纯函数</text>
+
+        <line x1="360" y1="350" x2="360" y2="372" stroke="#3D7BD9" strokeWidth="2" markerEnd="url(#ar)" />
+
+        <rect x="10" y="376" width="700" height="84" rx="12" fill="#E8EFF8" stroke="#1E4FA8" strokeWidth="1.5" />
+        <text x="34" y="408" fill="#0E3F8C" fontSize="20" fontFamily="Microsoft YaHei, sans-serif" fontWeight="bold">④ 后端基座（lca_core + FastAPI）</text>
+        <text x="34" y="436" fill="#4A5568" fontSize="15" fontFamily="Microsoft YaHei, sans-serif">span 树全链路追踪 · 结构化日志 · 落盘脱敏 · SSE 网页服务</text>
+      </svg>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 176, left: 810, width: 406, flexDirection: 'column', gap: 14 }}>
+      <Text style={{ fontSize: 21, color: '#0E3F8C', fontWeight: 'bold' }}>贯穿全局的三条铁律</Text>
+      {[
+        { i: 'shield', t: '可信机制前置', d: '硬判断落在实体与规则上，不依赖相似度分数。' },
+        { i: 'code', t: '裁决交给代码', d: '该不该辩、引用可不可核、置信度几档，都可复算可审计。' },
+        { i: 'life-ring', t: '降级不抛异常', d: '检索坏了变 degraded，模型不可用走兜底，主流程永远有可答之物。' },
+      ].map((p, k) => (
+        <Box key={k} style={{ background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 16, flexDirection: 'row', gap: 12, alignItems: 'flex-start' }}>
+          <Box style={{ width: 38, height: 38, borderRadius: 9, background: '#E8EFF8', justifyContent: 'center', alignItems: 'center' }}>
+            <FAIcon name={p.i} style={{ fill: '#1E4FA8', width: 20, height: 20 }} />
+          </Box>
+          <Box style={{ flex: 1 }}>
+            <Text style={{ fontSize: 18, color: '#1A2230', fontWeight: 'bold' }}>{p.t}</Text>
+            <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 5, lineHeight: 1.5 }}>{p.d}</Text>
+          </Box>
+        </Box>
+      ))}
+      <Box style={{ background: '#0E3F8C', borderRadius: 10, padding: '14px 18px' }}>
+        <Text style={{ fontSize: 16, color: '#FFFFFF', fontWeight: 'bold', lineHeight: 1.5 }}>单机、单进程、零运维——数据不出机，双击 bat 即用。</Text>
+      </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 678, left: 64, width: 1152, flexDirection: 'row', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 13, color: '#8B97A8' }}>智能宇宙 · 厦门大学人工智能挑战赛</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold' }}>06</Text>
+    </Box>
+  </Box>
+</Slide>

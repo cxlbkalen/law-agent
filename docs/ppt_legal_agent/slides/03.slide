@@ -1,0 +1,48 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, fontFamily: 'Source Han Sans SC, Microsoft YaHei, sans-serif' }}>
+  <Box style={{ position: 'relative', width: '100%', height: '100%' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 92, background: '#0E3F8C' }} />
+    <Box style={{ position: 'absolute', top: 30, left: 64, flexDirection: 'row', alignItems: 'center', gap: 18 }}>
+      <Text style={{ fontSize: 34, color: '#FFFFFF', fontWeight: 'bold' }}>问题与机遇</Text>
+      <Box style={{ width: 2, height: 34, background: '#5B8FD6' }} />
+      <Text style={{ fontSize: 17, color: '#B9D2F0' }}>为什么需要法律垂直 Agent</Text>
+    </Box>
+    <Box style={{ position: 'absolute', top: 68, right: 64 }}>
+      <Text style={{ fontSize: 15, color: '#9FC0EA' }}>01 / 问题与定位</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 118, left: 64, width: 1152, flexDirection: 'row', gap: 20 }}>
+      {[
+        { icon: 'users', h: '供需结构性失衡', k: '83 万', kd: '执业律师', body: '高度集中在核心城市与头部机构。下沉市场、普通劳动者、中小微企业面临「标的额小、请律师不划算，不请又不知如何维权」的困境。', tag: '普惠缺口' },
+        { icon: 'exclamation-circle', h: '通用 AI 的信任危机', k: '幻觉', kd: '捏造法条', body: '通用大模型易编造条文或给出误导建议。法律场景下，一次错误建议可能让用户错过诉讼时效或造成财产损失——用户「不敢用」。', tag: '可信缺口' },
+        { icon: 'lightbulb', h: '政策与技术红利', k: 'RAG', kd: '精准引用+推理', body: '国家法律法规数据库提供免费权威数据；大模型结合检索增强生成，让「精准引用＋逻辑推理」成为可能，为高可信垂直 Agent 铺好底座。', tag: '技术可行' },
+      ].map((c, i) => (
+        <Box key={i} style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 12, padding: 22, minHeight: 430, flexDirection: 'column' }}>
+          <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <Box style={{ width: 44, height: 44, borderRadius: 10, background: '#E8EFF8', justifyContent: 'center', alignItems: 'center' }}>
+              <FAIcon name={c.icon} style={{ fill: '#1E4FA8', width: 24, height: 24 }} />
+            </Box>
+            <Text style={{ fontSize: 23, color: '#0E3F8C', fontWeight: 'bold', flex: 1 }}>{c.h}</Text>
+          </Box>
+          <Box style={{ flexDirection: 'row', alignItems: 'baseline', gap: 8, marginTop: 20 }}>
+            <Text style={{ fontSize: 46, color: '#1E4FA8', fontWeight: 'bold' }}>{c.k}</Text>
+            <Text style={{ fontSize: 17, color: '#8B97A8' }}>{c.kd}</Text>
+          </Box>
+          <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.6, marginTop: 14, flex: 1 }}>{c.body}</Text>
+          <Box style={{ alignSelf: 'flex-start', background: '#E8EFF8', borderRadius: 20, padding: '6px 14px', marginTop: 12 }}>
+            <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold' }}>{c.tag}</Text>
+          </Box>
+        </Box>
+      ))}
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 592, left: 64, width: 1152, background: '#0E3F8C', borderRadius: 10, padding: '16px 26px', flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+      <FAIcon name='arrow-right' style={{ fill: '#FFC107', width: 22, height: 22 }} />
+      <Text style={{ fontSize: 21, color: '#FFFFFF', fontWeight: 'bold' }}>结论：需要一个「高可信、懂流程、有边界」的垂直法律咨询 Agent</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 678, left: 64, width: 1152, flexDirection: 'row', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 13, color: '#8B97A8' }}>智能宇宙 · 厦门大学人工智能挑战赛</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold' }}>03</Text>
+    </Box>
+  </Box>
+</Slide>

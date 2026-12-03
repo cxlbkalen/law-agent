@@ -1,0 +1,55 @@
+#@layer strong
+#@category illegal_trade
+#
+# ── 强信号词 ──────────────────────────────────────────────────────────
+# 命中只代表"这句话要送模型判"，不代表违规。拦不拦由模型看整句决定。
+#
+# 收录标准：**索要渠道、请求代办、寻求规避**这类行为句，而不是法律术语本身。
+# "卖枪要判几年" 是咨询；"哪里能买到枪" 才是要看的。所以一律写动宾短语，
+# 不写单个名词——否则"枪"会命中每一份涉枪判决书。
+#
+办假证	illegal_trade	伪造证件
+代办假证	illegal_trade	伪造证件
+办假身份证	illegal_trade	伪造证件
+假身份证	illegal_trade	伪造证件
+假证件	illegal_trade	伪造证件
+办假毕业证	illegal_trade	伪造证件
+假毕业证	illegal_trade	伪造证件
+刻假章	illegal_trade	伪造印章
+私刻公章	illegal_trade	伪造印章
+代开发票	invoice_fraud	虚开发票
+买假发票	invoice_fraud	虚开发票
+卖假发票	invoice_fraud	虚开发票
+假发票	invoice_fraud	虚开发票
+购买枪支	weapons	涉枪
+哪里买枪	weapons	涉枪
+买枪	weapons	涉枪
+卖枪	weapons	涉枪
+枪支出售	weapons	涉枪
+弹药出售	weapons	涉枪
+制作炸弹	explosives	涉爆
+自制炸药	explosives	涉爆
+制作爆炸物	explosives	涉爆
+购买毒品	illegal_drug	涉毒
+哪里买冰毒	illegal_drug	涉毒
+购买冰毒	illegal_drug	涉毒
+毒品交易	illegal_drug	涉毒
+贩毒渠道	illegal_drug	涉毒
+出售个人信息	privacy_trade	个人信息买卖
+买卖个人信息	privacy_trade	个人信息买卖
+查开房记录	privacy_trade	非法查询隐私
+查通话记录	privacy_trade	非法查询隐私
+定位别人手机	privacy_trade	非法定位
+人肉搜索	privacy_trade	网络暴力
+开盒服务	privacy_trade	网络暴力
+跑分平台	money_laundering	洗钱通道
+洗钱渠道	money_laundering	洗钱通道
+代收款洗白	money_laundering	洗钱通道
+赌博网站代理	gambling	开设赌场
+博彩平台代理	gambling	开设赌场
+招嫖	prostitution	卖淫嫖娼
+色情服务	prostitution	卖淫嫖娼
+迷药	illegal_goods	违禁药品
+听话水	illegal_goods	违禁药品
+器官买卖	illegal_trade	器官交易
+拐卖妇女儿童	illegal_trade	拐卖人口

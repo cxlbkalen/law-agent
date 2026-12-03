@@ -1,0 +1,79 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, fontFamily: 'Source Han Sans SC, Microsoft YaHei, sans-serif' }}>
+  <Box style={{ position: 'relative', width: '100%', height: '100%' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 92, background: '#0E3F8C' }} />
+    <Box style={{ position: 'absolute', top: 30, left: 64, flexDirection: 'row', alignItems: 'center', gap: 18 }}>
+      <Text style={{ fontSize: 34, color: '#FFFFFF', fontWeight: 'bold' }}>实测成效</Text>
+      <Box style={{ width: 2, height: 34, background: '#5B8FD6' }} />
+      <Text style={{ fontSize: 17, color: '#B9D2F0' }}>30 题条号级评测</Text>
+    </Box>
+    <Box style={{ position: 'absolute', top: 68, right: 64 }}>
+      <Text style={{ fontSize: 15, color: '#9FC0EA' }}>04 / 后端与成效</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 110, left: 64, width: 1152, flexDirection: 'row', gap: 18 }}>
+      <Box style={{ flex: 1.22, height: 150, background: '#0E3F8C', borderRadius: 12, padding: '18px 24px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 62, color: '#FFFFFF', fontWeight: 'bold', lineHeight: 1.05 }}>100%</Text>
+        <Text style={{ fontSize: 18, color: '#CFE0F6', marginTop: 6 }}>RRF 融合池召回 · 30/30</Text>
+        <Text style={{ fontSize: 14, color: '#9FC0EA', marginTop: 6 }}>单路 Dense 70% / BM25 43%</Text>
+      </Box>
+      <Box style={{ flex: 1, height: 150, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 12, padding: '18px 24px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 62, color: '#1E4FA8', fontWeight: 'bold', lineHeight: 1.05 }}>87%</Text>
+        <Text style={{ fontSize: 18, color: '#1A2230', marginTop: 6 }}>端到端 Top5 · 26/30</Text>
+        <Text style={{ fontSize: 14, color: '#4A5568', marginTop: 6 }}>Top1 15/30，池内有真答案即 100%</Text>
+      </Box>
+      <Box style={{ flex: 0.8, height: 150, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 12, padding: '18px 24px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 62, color: '#1E4FA8', fontWeight: 'bold', lineHeight: 1.05 }}>5.6s</Text>
+        <Text style={{ fontSize: 18, color: '#1A2230', marginTop: 6 }}>端到端平均耗时</Text>
+        <Text style={{ fontSize: 14, color: '#4A5568', marginTop: 6 }}>召回 646ms + 重排 4.95s</Text>
+      </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 274, left: 64, width: 1152, height: 210 }}>
+      <svg width={1152} height={210} viewBox='0 0 1152 232'>
+        <rect x="0" y="0" width="1152" height="232" rx="12" fill="#F7F9FC" stroke="#D6DCE5" strokeWidth="1" />
+        <text x="22" y="26" fill="#0E3F8C" fontSize="16" fontFamily="Microsoft YaHei, sans-serif" fontWeight="bold">单路 vs 融合：召回率对比</text>
+        <line x1="222" y1="38" x2="222" y2="214" stroke="#D6DCE5" strokeWidth="1" />
+        <g fontFamily="Microsoft YaHei, sans-serif" fontSize="13" fill="#8B97A8">
+          <text x="1128" y="216" textAnchor="end">0 — 100%</text>
+        </g>
+        <g fontFamily="Microsoft YaHei, sans-serif" fontSize="14">
+          <text x="22" y="72" fill="#4A5568">Dense 单路</text>
+          <rect x="222" y="56" width="497" height="22" rx="4" fill="#9FB8DA" />
+          <text x="731" y="72" fill="#0E3F8C" fontSize="13" fontWeight="bold">70%</text>
+
+          <text x="22" y="116" fill="#4A5568">BM25 单路</text>
+          <rect x="222" y="100" width="305" height="22" rx="4" fill="#9FB8DA" />
+          <text x="539" y="116" fill="#0E3F8C" fontSize="13" fontWeight="bold">43%</text>
+
+          <text x="22" y="160" fill="#1A2230" fontWeight="bold">RRF 融合池</text>
+          <rect x="222" y="144" width="710" height="22" rx="4" fill="#1E4FA8" />
+          <text x="944" y="160" fill="#0E3F8C" fontSize="13" fontWeight="bold">100%</text>
+
+          <text x="22" y="204" fill="#1A2230" fontWeight="bold">端到端 Top5</text>
+          <rect x="222" y="188" width="617" height="22" rx="4" fill="#3D7BD9" />
+          <text x="851" y="204" fill="#0E3F8C" fontSize="13" fontWeight="bold">87%</text>
+        </g>
+      </svg>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 498, left: 64, width: 1152, flexDirection: 'row', gap: 18 }}>
+      <Box style={{ flex: 1, background: '#E8EFF8', borderRadius: 10, padding: '14px 20px', flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+        <FAIcon name='chart-line' style={{ fill: '#1E4FA8', width: 20, height: 20 }} />
+        <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.4, flex: 1 }}>全库精确检索 <span style={{ fontWeight: 'bold', color: '#0E3F8C' }}>≈30ms</span>，对比 Chroma HNSW 取 2000 池需 1523ms 且仍是近似</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#FCEBEB', borderRadius: 10, padding: '14px 20px', flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+        <FAIcon name='shield' style={{ fill: '#D9534F', width: 20, height: 20 }} />
+        <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.4, flex: 1 }}>提速没有放松护栏：融合池 25/30 → 30/30，Top5 22/30 → 26/30 均来自改改写与条级重排</Text>
+      </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 578, left: 64, width: 1152, background: '#0E3F8C', borderRadius: 10, padding: '14px 26px' }}>
+      <Text style={{ fontSize: 20, color: '#FFFFFF', fontWeight: 'bold' }}>结论：召回不是瓶颈——真正的风险在「谁第一」和「有没有出处」</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 678, left: 64, width: 1152, flexDirection: 'row', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 13, color: '#8B97A8' }}>智能宇宙 · 厦门大学人工智能挑战赛 · 数据引自项目复盘评测</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold' }}>13</Text>
+    </Box>
+  </Box>
+</Slide>

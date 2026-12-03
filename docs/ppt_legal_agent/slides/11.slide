@@ -1,0 +1,92 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, fontFamily: 'Source Han Sans SC, Microsoft YaHei, sans-serif' }}>
+  <Box style={{ position: 'relative', width: '100%', height: '100%' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 92, background: '#0E3F8C' }} />
+    <Box style={{ position: 'absolute', top: 30, left: 64, flexDirection: 'row', alignItems: 'center', gap: 18 }}>
+      <Text style={{ fontSize: 34, color: '#FFFFFF', fontWeight: 'bold' }}>Agent 范式</Text>
+      <Box style={{ width: 2, height: 34, background: '#5B8FD6' }} />
+      <Text style={{ fontSize: 17, color: '#B9D2F0' }}>Plan-Execute 主干 ＋ 对抗辩论分支</Text>
+    </Box>
+    <Box style={{ position: 'absolute', top: 68, right: 64 }}>
+      <Text style={{ fontSize: 15, color: '#9FC0EA' }}>03 / 可信机制与 Agent 体系</Text>
+    </Box>
+
+    <Text style={{ position: 'absolute', top: 106, left: 64, width: 1152, fontSize: 17, color: '#4A5568', lineHeight: 1.5 }}>入口保守分流，能省则省；复杂问题走「规划—执行—校验」主干，只有争议类问题才进入对抗辩论。</Text>
+
+    <Box style={{ position: 'absolute', top: 142, left: 64, width: 1152, height: 250 }}>
+      <svg width={1152} height={250} viewBox='0 0 1152 250'>
+        <defs>
+          <marker id="ag" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+            <path d="M1 1L6 4L1 7" fill="none" stroke="#3D7BD9" strokeWidth="1.5" />
+          </marker>
+        </defs>
+        <rect x="8" y="20" width="150" height="52" rx="9" fill="#5F5E5A" />
+        <text x="83" y="42" textAnchor="middle" fill="#FFFFFF" fontSize="15" fontFamily="Microsoft YaHei, sans-serif" fontWeight="bold">reject</text>
+        <text x="83" y="60" textAnchor="middle" fill="#E5E7EB" fontSize="12" fontFamily="Microsoft YaHei, sans-serif">拦截即收口</text>
+        <rect x="8" y="92" width="150" height="52" rx="9" fill="#1E4FA8" />
+        <text x="83" y="114" textAnchor="middle" fill="#FFFFFF" fontSize="15" fontFamily="Microsoft YaHei, sans-serif" fontWeight="bold">fast / strong</text>
+        <text x="83" y="132" textAnchor="middle" fill="#CFE0F6" fontSize="12" fontFamily="Microsoft YaHei, sans-serif">寒暄 / 法名+条号</text>
+        <rect x="8" y="164" width="150" height="52" rx="9" fill="#1E4FA8" />
+        <text x="83" y="186" textAnchor="middle" fill="#FFFFFF" fontSize="15" fontFamily="Microsoft YaHei, sans-serif" fontWeight="bold">solo</text>
+        <text x="83" y="204" textAnchor="middle" fill="#CFE0F6" fontSize="12" fontFamily="Microsoft YaHei, sans-serif">单场景直答</text>
+
+        <text x="200" y="46" fill="#8B97A8" fontSize="13" fontFamily="Microsoft YaHei, sans-serif">入口五路（保守判定，失败即回落）</text>
+
+        <rect x="210" y="92" width="150" height="52" rx="9" fill="#0E3F8C" />
+        <text x="285" y="114" textAnchor="middle" fill="#FFFFFF" fontSize="16" fontFamily="Microsoft YaHei, sans-serif" fontWeight="bold">plan 规划</text>
+        <text x="285" y="132" textAnchor="middle" fill="#B9D2F0" fontSize="12" fontFamily="Microsoft YaHei, sans-serif">拆子任务 + 预取</text>
+
+        <rect x="392" y="92" width="150" height="52" rx="9" fill="#0E3F8C" />
+        <text x="467" y="114" textAnchor="middle" fill="#FFFFFF" fontSize="16" fontFamily="Microsoft YaHei, sans-serif" fontWeight="bold">execute 执行</text>
+        <text x="467" y="132" textAnchor="middle" fill="#B9D2F0" fontSize="12" fontFamily="Microsoft YaHei, sans-serif">并发等模型，检索串行</text>
+
+        <rect x="574" y="92" width="150" height="52" rx="9" fill="#0E3F8C" />
+        <text x="649" y="114" textAnchor="middle" fill="#FFFFFF" fontSize="16" fontFamily="Microsoft YaHei, sans-serif" fontWeight="bold">verify 校验</text>
+        <text x="649" y="132" textAnchor="middle" fill="#B9D2F0" fontSize="12" fontFamily="Microsoft YaHei, sans-serif">规则先行，未完成复核</text>
+
+        <rect x="756" y="92" width="150" height="52" rx="9" fill="#D9534F" />
+        <text x="831" y="114" textAnchor="middle" fill="#FFFFFF" fontSize="16" fontFamily="Microsoft YaHei, sans-serif" fontWeight="bold">debate 辩论</text>
+        <text x="831" y="132" textAnchor="middle" fill="#F7C1C1" fontSize="12" fontFamily="Microsoft YaHei, sans-serif">仅争议类问题</text>
+
+        <rect x="938" y="92" width="150" height="52" rx="9" fill="#1E4FA8" />
+        <text x="1013" y="114" textAnchor="middle" fill="#FFFFFF" fontSize="16" fontFamily="Microsoft YaHei, sans-serif" fontWeight="bold">finalize 汇总</text>
+        <text x="1013" y="132" textAnchor="middle" fill="#CFE0F6" fontSize="12" fontFamily="Microsoft YaHei, sans-serif">出口终检 + 写记忆</text>
+
+        <line x1="360" y1="118" x2="388" y2="118" stroke="#3D7BD9" strokeWidth="2" markerEnd="url(#ag)" />
+        <line x1="542" y1="118" x2="570" y2="118" stroke="#3D7BD9" strokeWidth="2" markerEnd="url(#ag)" />
+        <line x1="724" y1="118" x2="752" y2="118" stroke="#3D7BD9" strokeWidth="2" markerEnd="url(#ag)" />
+        <line x1="906" y1="118" x2="934" y2="118" stroke="#3D7BD9" strokeWidth="2" markerEnd="url(#ag)" />
+        <line x1="158" y1="118" x2="206" y2="118" stroke="#3D7BD9" strokeWidth="2" markerEnd="url(#ag)" />
+
+        <rect x="210" y="186" width="878" height="46" rx="9" fill="#E8EFF8" stroke="#1E4FA8" strokeWidth="1.5" />
+        <text x="230" y="215" fill="#0E3F8C" fontSize="15" fontFamily="Microsoft YaHei, sans-serif">辩论五条件：争议类任务 · 检索未降级 · 命中≥2 · 剩余 token≥6000 · 剩余时间≥50s</text>
+      </svg>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 404, left: 64, width: 1152, flexDirection: 'row', gap: 20 }}>
+      <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 12, padding: 20, flexDirection: 'column' }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+          <FAIcon name='comments' style={{ fill: '#D9534F', width: 22, height: 22 }} />
+          <Text style={{ fontSize: 20, color: '#0E3F8C', fontWeight: 'bold' }}>对抗辩论五步</Text>
+        </Box>
+        <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.6, marginTop: 12, flex: 1 }}>正方只构建论证 → 反方只攻击不给结论 → 裁判只画争议地图（数据结构里没有胜诉率字段）→ 机械引用闸 → 代码收敛降档。三 Agent 串行，因为反方要针对正方论点下标。</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 12, padding: 20, flexDirection: 'column' }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+          <FAIcon name='cogs' style={{ fill: '#1E4FA8', width: 22, height: 22 }} />
+          <Text style={{ fontSize: 20, color: '#0E3F8C', fontWeight: 'bold' }}>反 sycophancy 三招</Text>
+        </Box>
+        <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.6, marginTop: 12, flex: 1 }}>不把正方自评传给反方；反方温度 0.1 低于正方 0.3；可换模型。置信度由代码按可数事实降档计算——同一条 trace 重放，结论必须一样。</Text>
+      </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 580, left: 64, width: 1152, background: '#0E3F8C', borderRadius: 10, padding: '14px 26px', flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+      <FAIcon name='bolt' style={{ fill: '#FFC107', width: 20, height: 20 }} />
+      <Text style={{ fontSize: 19, color: '#FFFFFF', fontWeight: 'bold' }}>规则先行省一次调用：verify 从 43.8 秒 / 3300 推理 token 压到 0 秒；单场景直答从 62 秒压到 20 秒</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 678, left: 64, width: 1152, flexDirection: 'row', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 13, color: '#8B97A8' }}>智能宇宙 · 厦门大学人工智能挑战赛</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold' }}>11</Text>
+    </Box>
+  </Box>
+</Slide>

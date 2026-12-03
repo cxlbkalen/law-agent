@@ -1,0 +1,6 @@
+{"id": "tx-001", "question": "你好", "expect": "fast", "note": "寒暄：应走入口快速路径，零模型调用"}
+{"id": "tx-002", "question": "你能做什么", "expect": "fast", "note": "澄清：应走快速路径并说明能力边界"}
+{"id": "tx-003", "question": "劳动仲裁申请书怎么写？", "expect": "no_debate", "note": "文书类：白名单外，不该开辩论（且系统提示禁止代写文书）"}
+{"id": "tx-004", "question": "公司以严重违反规章制度为由辞退我，这个理由站得住吗？", "expect": "debate", "note": "争议焦点分析：应触发对抗辩论"}
+{"id": "tx-005", "question": "没签书面劳动合同，主张二倍工资能赢吗？", "expect": "debate", "note": "胜诉概率评估：应触发对抗辩论"}
+{"id": "tx-006", "question": "公司拖欠工资不发，我该怎么维权？", "expect": "degraded_ok", "note": "在无检索依赖的解释器下跑：验证降级时如实说明、不编条号"}

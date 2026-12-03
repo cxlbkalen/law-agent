@@ -1,0 +1,67 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, fontFamily: 'Source Han Sans SC, Microsoft YaHei, sans-serif' }}>
+  <Box style={{ position: 'relative', width: '100%', height: '100%' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 92, background: '#0E3F8C' }} />
+    <Box style={{ position: 'absolute', top: 30, left: 64, flexDirection: 'row', alignItems: 'center', gap: 18 }}>
+      <Text style={{ fontSize: 34, color: '#FFFFFF', fontWeight: 'bold' }}>RAG 数据底座</Text>
+      <Box style={{ width: 2, height: 34, background: '#5B8FD6' }} />
+      <Text style={{ fontSize: 17, color: '#B9D2F0' }}>三库分离，各自演进</Text>
+    </Box>
+    <Box style={{ position: 'absolute', top: 68, right: 64 }}>
+      <Text style={{ fontSize: 15, color: '#9FC0EA' }}>02 / 技术方案</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 112, left: 64, width: 1152, flexDirection: 'row', gap: 20 }}>
+      {[
+        { i: 'database', t: '关系库 law.db', size: '785 MB', rows: [['法规文档', '29,318 部'], ['切片段', '452,835 片'], ['权威时效匹配', '99.05%']], d: '正文与全部元数据，chunk_id 为主键。' },
+        { i: 'chart-line', t: '向量库 vecs.npy', size: '927 MB', rows: [['向量条数', '452,835 条'], ['维度', '512 维 BGE'], ['相似度', 'L2 归一化点积']], d: '内存 mmap 载入，暴力精确检索。' },
+        { i: 'file-text', t: '全文库 law_fts.db', size: '1.03 GB', rows: [['FTS5 表', '452,835 行'], ['分词', 'jieba 精确模式'], ['元数据', '5 列前置过滤']], d: 'BM25 侧，条件可下推到索引内。' },
+      ].map((c, k) => (
+        <Box key={k} style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 12, padding: 20, flexDirection: 'column' }}>
+          <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+            <Box style={{ width: 40, height: 40, borderRadius: 9, background: '#E8EFF8', justifyContent: 'center', alignItems: 'center' }}>
+              <FAIcon name={c.i} style={{ fill: '#1E4FA8', width: 21, height: 21 }} />
+            </Box>
+            <Text style={{ fontSize: 20, color: '#0E3F8C', fontWeight: 'bold', flex: 1 }}>{c.t}</Text>
+          </Box>
+          <Text style={{ fontSize: 40, color: '#1E4FA8', fontWeight: 'bold', marginTop: 14 }}>{c.size}</Text>
+          <Box style={{ marginTop: 12, flexDirection: 'column', gap: 8 }}>
+            {c.rows.map((r, j) => (
+              <Box key={j} style={{ flexDirection: 'row', justifyContent: 'space-between', borderBottom: '1px solid #E5E7EB', paddingBottom: 6 }}>
+                <Text style={{ fontSize: 15, color: '#8B97A8' }}>{r[0]}</Text>
+                <Text style={{ fontSize: 16, color: '#1A2230', fontWeight: 'bold' }}>{r[1]}</Text>
+              </Box>
+            ))}
+          </Box>
+          <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.5, marginTop: 12, flex: 1 }}>{c.d}</Text>
+        </Box>
+      ))}
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 460, left: 64, width: 1152, flexDirection: 'row', gap: 20 }}>
+      <Box style={{ flex: 1, background: '#E8EFF8', border: '1px solid #C9D9EF', borderRadius: 12, padding: '18px 24px', flexDirection: 'row', alignItems: 'center', gap: 18 }}>
+        <FAIcon name='link' style={{ fill: '#1E4FA8', width: 26, height: 26 }} />
+        <Box>
+          <Text style={{ fontSize: 19, color: '#0E3F8C', fontWeight: 'bold' }}>chunk_id 单一主键</Text>
+          <Text style={{ fontSize: 16, color: '#4A5568', marginTop: 5, lineHeight: 1.5 }}>正文、向量、全文靠它一一对应；模型换代重嵌只重建向量侧，关系库一字不动。</Text>
+        </Box>
+      </Box>
+      <Box style={{ flex: 1, background: '#E8EFF8', border: '1px solid #C9D9EF', borderRadius: 12, padding: '18px 24px', flexDirection: 'row', alignItems: 'center', gap: 18 }}>
+        <FAIcon name='balance-scale' style={{ fill: '#1E4FA8', width: 26, height: 26 }} />
+        <Box>
+          <Text style={{ fontSize: 19, color: '#0E3F8C', fontWeight: 'bold' }}>语料结构失衡是真实挑战</Text>
+          <Text style={{ fontSize: 16, color: '#4A5568', marginTop: 5, lineHeight: 1.5 }}>地方法规占 90.5%（26,550 / 29,318），检索必须靠元数据过滤挡住地方库。</Text>
+        </Box>
+      </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 592, left: 64, width: 1152, background: '#0E3F8C', borderRadius: 10, padding: '16px 26px', flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+      <FAIcon name='arrow-right' style={{ fill: '#FFC107', width: 20, height: 20 }} />
+      <Text style={{ fontSize: 20, color: '#FFFFFF', fontWeight: 'bold' }}>所有派生物均可重建——FTS 与向量索引均有指纹校验，杜绝行号错位导致的静默错误</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 678, left: 64, width: 1152, flexDirection: 'row', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 13, color: '#8B97A8' }}>智能宇宙 · 厦门大学人工智能挑战赛</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold' }}>07</Text>
+    </Box>
+  </Box>
+</Slide>

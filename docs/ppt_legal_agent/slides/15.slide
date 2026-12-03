@@ -1,0 +1,86 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, fontFamily: 'Source Han Sans SC, Microsoft YaHei, sans-serif' }}>
+  <Box style={{ position: 'relative', width: '100%', height: '100%' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 92, background: '#0E3F8C' }} />
+    <Box style={{ position: 'absolute', top: 30, left: 64, flexDirection: 'row', alignItems: 'center', gap: 18 }}>
+      <Text style={{ fontSize: 34, color: '#FFFFFF', fontWeight: 'bold' }}>团队与开发计划</Text>
+      <Box style={{ width: 2, height: 34, background: '#5B8FD6' }} />
+      <Text style={{ fontSize: 17, color: '#B9D2F0' }}>两人协作，六周落地</Text>
+    </Box>
+    <Box style={{ position: 'absolute', top: 68, right: 64 }}>
+      <Text style={{ fontSize: 15, color: '#9FC0EA' }}>04 / 后端与成效</Text>
+    </Box>
+
+    <Text style={{ position: 'absolute', top: 106, left: 64, width: 1152, fontSize: 17, color: '#4A5568', lineHeight: 1.5 }}>从方案定稿到可答辩 Demo：主体开发先搭可信底座，测试优化再按实测数字逐项校准。</Text>
+
+    <Box style={{ position: 'absolute', top: 136, left: 64, width: 1152, height: 200 }}>
+      <svg width={1152} height={200} viewBox='0 0 1152 200'>
+        <rect x="0" y="0" width="1152" height="200" rx="12" fill="#F7F9FC" stroke="#D6DCE5" strokeWidth="1" />
+        <line x1="80" y1="104" x2="1072" y2="104" stroke="#9FB8DA" strokeWidth="3" />
+
+        <circle cx="122" cy="104" r="9" fill="#1E4FA8" />
+        <rect x="42" y="44" width="160" height="44" rx="8" fill="#E8EFF8" stroke="#1E4FA8" strokeWidth="1.5" />
+        <text x="122" y="62" textAnchor="middle" fill="#0E3F8C" fontSize="14" fontFamily="Microsoft YaHei, sans-serif" fontWeight="bold">10.30</text>
+        <text x="122" y="80" textAnchor="middle" fill="#4A5568" fontSize="12" fontFamily="Microsoft YaHei, sans-serif">方案与定位定稿</text>
+
+        <circle cx="428" cy="104" r="11" fill="#0E3F8C" />
+        <rect x="326" y="128" width="204" height="52" rx="8" fill="#0E3F8C" />
+        <text x="428" y="149" textAnchor="middle" fill="#FFFFFF" fontSize="14" fontFamily="Microsoft YaHei, sans-serif" fontWeight="bold">11.01 – 11.14</text>
+        <text x="428" y="168" textAnchor="middle" fill="#CFE0F6" fontSize="12" fontFamily="Microsoft YaHei, sans-serif">Agent 主体开发</text>
+
+        <circle cx="742" cy="104" r="11" fill="#1E4FA8" />
+        <rect x="634" y="44" width="216" height="52" rx="8" fill="#1E4FA8" />
+        <text x="742" y="65" textAnchor="middle" fill="#FFFFFF" fontSize="14" fontFamily="Microsoft YaHei, sans-serif" fontWeight="bold">11.15 – 11.30</text>
+        <text x="742" y="84" textAnchor="middle" fill="#CFE0F6" fontSize="12" fontFamily="Microsoft YaHei, sans-serif">检索与 Agent 测试优化</text>
+
+        <circle cx="1046" cy="104" r="9" fill="#D9534F" />
+        <rect x="976" y="128" width="140" height="44" rx="8" fill="#E8EFF8" stroke="#D9534F" strokeWidth="1.5" />
+        <text x="1046" y="146" textAnchor="middle" fill="#A32D2D" fontSize="14" fontFamily="Microsoft YaHei, sans-serif" fontWeight="bold">答辩交付</text>
+        <text x="1046" y="163" textAnchor="middle" fill="#4A5568" fontSize="12" fontFamily="Microsoft YaHei, sans-serif">演示与报告</text>
+      </svg>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 354, left: 64, width: 1152, flexDirection: 'row', gap: 20 }}>
+      <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 12, padding: 20, flexDirection: 'column' }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+          <Box style={{ width: 44, height: 44, borderRadius: 22, background: '#0E3F8C', alignItems: 'center', justifyContent: 'center' }}>
+            <Text style={{ fontSize: 20, color: '#FFFFFF', fontWeight: 'bold' }}>石</Text>
+          </Box>
+          <Box>
+            <Text style={{ fontSize: 21, color: '#0E3F8C', fontWeight: 'bold' }}>石智宇 · 队长</Text>
+            <Text style={{ fontSize: 14, color: '#8B97A8', marginTop: 2 }}>主体开发 · 11.01 – 11.14</Text>
+          </Box>
+        </Box>
+        <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.6, marginTop: 14, flex: 1 }}>负责 RAG 数据底座与检索链路、Agent 编排与后端基座：三库分离、八阶段检索、条级重排、入口五路与对抗辩论、trace / log / FastAPI 全栈落地。</Text>
+        <Box style={{ background: '#E8EFF8', borderRadius: 8, padding: '9px 12px' }}>
+          <Text style={{ fontSize: 14, color: '#0E3F8C', fontWeight: 'bold' }}>交付：可运行 Agent + 技术报告</Text>
+        </Box>
+      </Box>
+
+      <Box style={{ flex: 1, background: '#FFFFFF', border: '2px solid #1E4FA8', borderRadius: 12, padding: 20, flexDirection: 'column' }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+          <Box style={{ width: 44, height: 44, borderRadius: 22, background: '#1E4FA8', alignItems: 'center', justifyContent: 'center' }}>
+            <Text style={{ fontSize: 20, color: '#FFFFFF', fontWeight: 'bold' }}>刘</Text>
+          </Box>
+          <Box>
+            <Text style={{ fontSize: 21, color: '#0E3F8C', fontWeight: 'bold' }}>刘沐宇 · 队员</Text>
+            <Text style={{ fontSize: 14, color: '#8B97A8', marginTop: 2 }}>测试优化 · 11.15 – 11.30</Text>
+          </Box>
+        </Box>
+        <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.6, marginTop: 14, flex: 1 }}>负责 golden set 与评测体系、检索改写标定、引用闸回归测试与端到端复盘：把「融合池 25/30 → 30/30、Top5 22/30 → 26/30」逐项钉实。</Text>
+        <Box style={{ background: '#E8EFF8', borderRadius: 8, padding: '9px 12px' }}>
+          <Text style={{ fontSize: 14, color: '#0E3F8C', fontWeight: 'bold' }}>交付：评测报告 + 回归基线</Text>
+        </Box>
+      </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 566, left: 64, width: 1152, background: '#0E3F8C', borderRadius: 10, padding: '15px 26px', flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+      <FAIcon name='check-circle' style={{ fill: '#FFFFFF', width: 20, height: 20 }} />
+      <Text style={{ fontSize: 19, color: '#FFFFFF', fontWeight: 'bold' }}>数据底座 → 检索可信 → Agent 范式 → 后端可观测：六周完成端到端闭环</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 678, left: 64, width: 1152, flexDirection: 'row', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 13, color: '#8B97A8' }}>智能宇宙 · 厦门大学人工智能挑战赛</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold' }}>15</Text>
+    </Box>
+  </Box>
+</Slide>

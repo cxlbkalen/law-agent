@@ -1,0 +1,24 @@
+{
+  "_说明": "多服务示例：一家 Streamable HTTP（文书查）+ 一家 stdio（本地 demo server）。在 MCP 目录下运行：python -m mcpkit --config examples/multi_server.json ping --server localdemo",
+  "servers": [
+    {
+      "name": "wenshucha",
+      "transport": "http",
+      "url": "https://mcp.wenshucha.com/mcp",
+      "headers": {
+        "x-api-key": "${WSC_API_KEY:-wsc_demo_public}"
+      },
+      "timeout": 60,
+      "retries": 2,
+      "max_result_chars": 8000
+    },
+    {
+      "name": "localdemo",
+      "transport": "stdio",
+      "command": "${PYTHON:-python}",
+      "args": ["${MCP_DEMO_SCRIPT:-examples/local_stdio_server.py}"],
+      "timeout": 30,
+      "max_result_chars": 4000
+    }
+  ]
+}

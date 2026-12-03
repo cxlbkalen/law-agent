@@ -1,0 +1,11 @@
+﻿case_id,name,layer,question,all_pass,tool_call_accuracy,plan_adherence,error_recovery,state_tracking,trajectory_efficiency,task_correctness,checks,passed_checks
+TC01,工具往返：名称/参数/回灌/存档,agent_context,仲裁时效多久,1,1.0,,,,,1.0,6,6
+TC02,工具失败：错误回灌 + 不中断,agent_context,查一下,1,1.0,,1.0,,,1.0,5,5
+TC03,工具轮数上限：强制收口,agent_context,一直调工具,1,1.0,,1.0,,1.0,1.0,4,4
+TC04,规划遵从：只给需要的任务检索,orchestration,公司拖欠工资能仲裁吗,1,,1.0,,1.0,1.0,1.0,6,6
+TC05,规划遵从：依赖顺序 + 轮数,orchestration,欠薪与证据,1,,1.0,,1.0,1.0,,4,4
+TC06,校验不过：重试到上限并如实承认,orchestration,仲裁时效怎么算,1,,1.0,1.0,1.0,,1.0,5,5
+TC07,检索降级：不编造条号,orchestration,没签合同能要二倍工资吗,1,,,1.0,1.0,,1.0,6,6
+TC08,规划失败：退化单任务仍出答复,orchestration,公司辞退我怎么办,1,,,1.0,,1.0,1.0,4,4
+TC09,快路径：寒暄零调用,orchestration,你好,1,,,,1.0,1.0,1.0,5,5
+TC10,状态追踪：id / span / 账 全链路一致,orchestration,拖欠工资能仲裁吗,1,,,,1.0,1.0,,7,7

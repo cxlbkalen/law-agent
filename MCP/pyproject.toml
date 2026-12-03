@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcpkit"
+version = "1.1.0"
+description = "面向 Agent（LangGraph / LangChain）的通用 MCP 客户端内核，零第三方依赖"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+# 接进 LangGraph 时才需要
+langgraph = ["langchain-core>=1.0", "langgraph>=1.0"]
+# 示例 agent 的 LLM 客户端（兼容 OpenAI 协议的模型都行）
+openai = ["langchain-openai>=0.3"]
+
+[project.scripts]
+mcpkit = "mcpkit.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["mcpkit*"]

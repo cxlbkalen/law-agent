@@ -1,0 +1,1298 @@
+{
+  "meta": {
+    "generated_at": "2026-11-20 10:33:25",
+    "case_count": 10,
+    "dimensions": [
+      "tool_call_accuracy",
+      "plan_adherence",
+      "error_recovery",
+      "state_tracking",
+      "trajectory_efficiency",
+      "task_correctness"
+    ],
+    "mode": "offline-scripted",
+    "trace_dir": "C:\\Users\\CXLBK\\Desktop\\logic\\evals\\reports\\capability_eval_20261120-103324\\traces"
+  },
+  "summary": {
+    "tool_call_accuracy": {
+      "cases": 3,
+      "pass_rate": 1.0,
+      "full_pass": 3
+    },
+    "plan_adherence": {
+      "cases": 3,
+      "pass_rate": 1.0,
+      "full_pass": 3
+    },
+    "error_recovery": {
+      "cases": 5,
+      "pass_rate": 1.0,
+      "full_pass": 5
+    },
+    "state_tracking": {
+      "cases": 6,
+      "pass_rate": 1.0,
+      "full_pass": 6
+    },
+    "trajectory_efficiency": {
+      "cases": 6,
+      "pass_rate": 1.0,
+      "full_pass": 6
+    },
+    "task_correctness": {
+      "cases": 8,
+      "pass_rate": 1.0,
+      "full_pass": 8
+    }
+  },
+  "cases": [
+    {
+      "id": "TC01",
+      "name": "工具往返：名称/参数/回灌/存档",
+      "layer": "agent_context",
+      "question": "仲裁时效多久",
+      "scenario": "模型请求 lookup_law，工具返回，模型据此作答",
+      "checks": [
+        {
+          "dim": "tool_call_accuracy",
+          "label": "调用名正确",
+          "expect": "lookup_law",
+          "actual": "lookup_law",
+          "pass": true
+        },
+        {
+          "dim": "tool_call_accuracy",
+          "label": "参数解析正确",
+          "expect": {
+            "keyword": "仲裁时效"
+          },
+          "actual": {
+            "keyword": "仲裁时效"
+          },
+          "pass": true
+        },
+        {
+          "dim": "tool_call_accuracy",
+          "label": "执行成功",
+          "expect": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "dim": "tool_call_accuracy",
+          "label": "结果回灌给模型",
+          "expect": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "dim": "tool_call_accuracy",
+          "label": "工具记录落存档",
+          "expect": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "dim": "task_correctness",
+          "label": "答复用上了工具结果",
+          "expect": true,
+          "actual": true,
+          "pass": true
+        }
+      ],
+      "scores": {
+        "tool_call_accuracy": 1.0,
+        "task_correctness": 1.0
+      },
+      "raw": {
+        "tool_records": [
+          {
+            "call_id": "c1",
+            "name": "lookup_law",
+            "arguments": {
+              "keyword": "仲裁时效"
+            },
+            "ok": true,
+            "result": "查到：仲裁时效 一年",
+            "error": "",
+            "elapsed_ms": 0,
+            "source": "local",
+            "round": 1
+          }
+        ],
+        "answer": "依据检索到的法条，仲裁时效为一年。",
+        "flags": []
+      },
+      "pass": true
+    },
+    {
+      "id": "TC02",
+      "name": "工具失败：错误回灌 + 不中断",
+      "layer": "agent_context",
+      "question": "查一下",
+      "scenario": "工具抛异常，模型据此改用经验回答",
+      "checks": [
+        {
+          "dim": "tool_call_accuracy",
+          "label": "失败被如实记录",
+          "expect": false,
+          "actual": false,
+          "pass": true
+        },
+        {
+          "dim": "error_recovery",
+          "label": "错误原因可见给模型",
+          "expect": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "dim": "error_recovery",
+          "label": "错误文本回灌",
+          "expect": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "dim": "error_recovery",
+          "label": "标记 tool_error",
+          "expect": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "dim": "task_correctness",
+          "label": "仍产出答复",
+          "expect": true,
+          "actual": true,
+          "pass": true
+        }
+      ],
+      "scores": {
+        "tool_call_accuracy": 1.0,
+        "error_recovery": 1.0,
+        "task_correctness": 1.0
+      },
+      "raw": {
+        "error": "ValueError: 数据库连不上",
+        "flags": [
+          "tool_error:q"
+        ],
+        "answer": "工具不可用，我按经验说明。"
+      },
+      "pass": true
+    },
+    {
+      "id": "TC03",
+      "name": "工具轮数上限：强制收口",
+      "layer": "agent_context",
+      "question": "一直调工具",
+      "scenario": "模型每次都要调工具，验证 cap=2 后不再调用",
+      "checks": [
+        {
+          "dim": "tool_call_accuracy",
+          "label": "轮数恰好到上限",
+          "expect": 2,
+          "actual": 2,
+          "pass": true
+        },
+        {
+          "dim": "trajectory_efficiency",
+          "label": "实际调用不超过上限",
+          "expect": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "dim": "error_recovery",
+          "label": "标记轮数耗尽",
+          "expect": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "dim": "task_correctness",
+          "label": "仍给出收口答复",
+          "expect": "只能基于已知信息作答。",
+          "actual": "只能基于已知信息作答。",
+          "pass": true
+        }
+      ],
+      "scores": {
+        "tool_call_accuracy": 1.0,
+        "error_recovery": 1.0,
+        "trajectory_efficiency": 1.0,
+        "task_correctness": 1.0
+      },
+      "raw": {
+        "stats": {
+          "total_turns": 1,
+          "window_turns": 0,
+          "summarized_turns": 0,
+          "summary_segments": 0,
+          "summary_chars": 0,
+          "system_chars": 664,
+          "message_chars": 759,
+          "rag_chars": 0,
+          "replay_messages": 0,
+          "replay_tool_calls": 0,
+          "tool_rounds": 2,
+          "tool_calls": 2,
+          "est_tokens": 474,
+          "rag_truncated": false,
+          "system_hash": "a0bc487b138bfdb6",
+          "summary_updated": false,
+          "notes": [
+            "tool_rounds_exhausted"
+          ]
+        },
+        "flags": [
+          "tool_rounds_exhausted"
+        ],
+        "answer": "只能基于已知信息作答。",
+        "trace": {
+          "trace_id": "tr_df03b4fa00bb43df",
+          "status": "ok",
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "rag_calls": 0,
+          "rag_cached": 0,
+          "rag_hits": 0,
+          "events": 5,
+          "span_names": [
+            "build",
+            "invoke",
+            "invoke",
+            "archive",
+            "context"
+          ],
+          "span_status": {
+            "build": "ok",
+            "invoke": "ok",
+            "archive": "ok",
+            "context": "ok"
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "TC04",
+      "name": "规划遵从：只给需要的任务检索",
+      "layer": "orchestration",
+      "question": "公司拖欠工资能仲裁吗",
+      "scenario": "计划 t1 不检索 / t2 检索，验证不白检",
+      "checks": [
+        {
+          "dim": "plan_adherence",
+          "label": "计划 id 顺序",
+          "expect": [
+            "t1",
+            "t2"
+          ],
+          "actual": [
+            "t1",
+            "t2"
+          ],
+          "pass": true
+        },
+        {
+          "dim": "plan_adherence",
+          "label": "needs_rag 标记正确",
+          "expect": [
+            false,
+            true
+          ],
+          "actual": [
+            false,
+            true
+          ],
+          "pass": true
+        },
+        {
+          "dim": "trajectory_efficiency",
+          "label": "只检索一次",
+          "expect": 1,
+          "actual": 1,
+          "pass": true
+        },
+        {
+          "dim": "trajectory_efficiency",
+          "label": "引擎只被打一次",
+          "expect": 1,
+          "actual": 1,
+          "pass": true
+        },
+        {
+          "dim": "task_correctness",
+          "label": "最终有答复",
+          "expect": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "dim": "state_tracking",
+          "label": "trace_id 回填一致",
+          "expect": true,
+          "actual": true,
+          "pass": true
+        }
+      ],
+      "scores": {
+        "plan_adherence": 1.0,
+        "state_tracking": 1.0,
+        "trajectory_efficiency": 1.0,
+        "task_correctness": 1.0
+      },
+      "raw": {
+        "out": {
+          "trace_id": "tr_70b5a5778abd4dc3",
+          "turn_id": "t_8ecb43e93198",
+          "ok": true,
+          "blocked": false,
+          "flags": [
+            "consult:knowledge",
+            "verify_escalated"
+          ],
+          "unfinished": [],
+          "answer": "【最终答复】\n> ⚠️ 免责提示：本内容仅为法律科普参考。",
+          "tasks": [
+            {
+              "id": "t1",
+              "needs_rag": false,
+              "depends_on": [],
+              "attempts": 1,
+              "status": "done"
+            },
+            {
+              "id": "t2",
+              "needs_rag": true,
+              "depends_on": [],
+              "attempts": 1,
+              "status": "done"
+            }
+          ],
+          "stats": {
+            "tasks_total": 2,
+            "tasks_done": 2,
+            "tasks_failed": 0,
+            "rounds": 1,
+            "rag_calls": 1,
+            "rag_cached": 0,
+            "rag_hits": 2,
+            "task_llm_calls": 2,
+            "tokens_used": 0,
+            "debate_ran": false,
+            "debate_degraded": false,
+            "elapsed_ms": 47
+          }
+        },
+        "trace": {
+          "trace_id": "tr_70b5a5778abd4dc3",
+          "status": "ok",
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "rag_calls": 1,
+          "rag_cached": 0,
+          "rag_hits": 2,
+          "events": 23,
+          "span_names": [
+            "intake",
+            "plan",
+            "dispatch",
+            "batch",
+            "search",
+            "query_enhance",
+            "search",
+            "build",
+            "archive",
+            "context",
+            "task",
+            "build",
+            "archive",
+            "context",
+            "task",
+            "dispatch",
+            "verify",
+            "build",
+            "archive",
+            "context",
+            "finalize",
+            "finish",
+            "legal_consult"
+          ],
+          "span_status": {
+            "intake": "ok",
+            "plan": "ok",
+            "dispatch": "ok",
+            "batch": "ok",
+            "search": "ok",
+            "query_enhance": "ok",
+            "build": "ok",
+            "archive": "ok",
+            "context": "ok",
+            "task": "ok",
+            "verify": "ok",
+            "finalize": "ok",
+            "finish": "ok",
+            "legal_consult": "ok"
+          }
+        },
+        "engine_calls": [
+          "拖欠工资 仲裁时效 劳动争议 劳动合同 经济补偿 劳动仲裁 劳动合同法"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "TC05",
+      "name": "规划遵从：依赖顺序 + 轮数",
+      "layer": "orchestration",
+      "question": "欠薪与证据",
+      "scenario": "t2 依赖 t1，验证按依赖派发且一轮收口",
+      "checks": [
+        {
+          "dim": "plan_adherence",
+          "label": "依赖被保留",
+          "expect": [
+            "t1"
+          ],
+          "actual": [
+            "t1"
+          ],
+          "pass": true
+        },
+        {
+          "dim": "plan_adherence",
+          "label": "执行顺序符合依赖",
+          "expect": [
+            "t1",
+            "t2"
+          ],
+          "actual": [
+            "t1",
+            "t2"
+          ],
+          "pass": true
+        },
+        {
+          "dim": "trajectory_efficiency",
+          "label": "一轮收口",
+          "expect": 1,
+          "actual": 1,
+          "pass": true
+        },
+        {
+          "dim": "state_tracking",
+          "label": "span 含 dispatch",
+          "expect": true,
+          "actual": true,
+          "pass": true
+        }
+      ],
+      "scores": {
+        "plan_adherence": 1.0,
+        "state_tracking": 1.0,
+        "trajectory_efficiency": 1.0
+      },
+      "raw": {
+        "out": {
+          "trace_id": "tr_bd96a764c5684b94",
+          "turn_id": "t_ec038d509fd1",
+          "ok": true,
+          "blocked": false,
+          "flags": [
+            "consult:knowledge",
+            "verify_escalated"
+          ],
+          "unfinished": [],
+          "answer": "【最终答复】\n> ⚠️ 免责提示：本内容仅为法律科普参考。",
+          "tasks": [
+            {
+              "id": "t1",
+              "needs_rag": false,
+              "depends_on": [],
+              "attempts": 1,
+              "status": "done"
+            },
+            {
+              "id": "t2",
+              "needs_rag": false,
+              "depends_on": [
+                "t1"
+              ],
+              "attempts": 1,
+              "status": "done"
+            }
+          ],
+          "stats": {
+            "tasks_total": 2,
+            "tasks_done": 2,
+            "tasks_failed": 0,
+            "rounds": 1,
+            "rag_calls": 0,
+            "rag_cached": 0,
+            "rag_hits": 0,
+            "task_llm_calls": 2,
+            "tokens_used": 0,
+            "debate_ran": false,
+            "debate_degraded": false,
+            "elapsed_ms": 50
+          }
+        },
+        "trace": {
+          "trace_id": "tr_bd96a764c5684b94",
+          "status": "ok",
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "rag_calls": 0,
+          "rag_cached": 0,
+          "rag_hits": 0,
+          "events": 22,
+          "span_names": [
+            "intake",
+            "plan",
+            "dispatch",
+            "search",
+            "build",
+            "archive",
+            "context",
+            "task",
+            "dispatch",
+            "search",
+            "build",
+            "archive",
+            "context",
+            "task",
+            "dispatch",
+            "verify",
+            "build",
+            "archive",
+            "context",
+            "finalize",
+            "finish",
+            "legal_consult"
+          ],
+          "span_status": {
+            "intake": "ok",
+            "plan": "ok",
+            "dispatch": "ok",
+            "search": "skipped",
+            "build": "ok",
+            "archive": "ok",
+            "context": "ok",
+            "task": "ok",
+            "verify": "ok",
+            "finalize": "ok",
+            "finish": "ok",
+            "legal_consult": "ok"
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "TC06",
+      "name": "校验不过：重试到上限并如实承认",
+      "layer": "orchestration",
+      "question": "仲裁时效怎么算",
+      "scenario": "校验两轮都判 t2 未完成，验证不吞未完成项",
+      "checks": [
+        {
+          "dim": "error_recovery",
+          "label": "用满重试预算",
+          "expect": 2,
+          "actual": 2,
+          "pass": true
+        },
+        {
+          "dim": "plan_adherence",
+          "label": "t2 被重试两次",
+          "expect": 2,
+          "actual": 2,
+          "pass": true
+        },
+        {
+          "dim": "task_correctness",
+          "label": "未完成项如实列出",
+          "expect": [
+            "t2"
+          ],
+          "actual": [
+            "t2"
+          ],
+          "pass": true
+        },
+        {
+          "dim": "task_correctness",
+          "label": "答复承认未完成",
+          "expect": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "dim": "state_tracking",
+          "label": "trace 记录 verify",
+          "expect": true,
+          "actual": true,
+          "pass": true
+        }
+      ],
+      "scores": {
+        "plan_adherence": 1.0,
+        "error_recovery": 1.0,
+        "state_tracking": 1.0,
+        "task_correctness": 1.0
+      },
+      "raw": {
+        "out": {
+          "trace_id": "tr_63d1201bd4264e38",
+          "turn_id": "t_c1680417f3d6",
+          "ok": true,
+          "blocked": false,
+          "flags": [
+            "consult:knowledge",
+            "verify_escalated",
+            "unfinished:1"
+          ],
+          "unfinished": [
+            "t2"
+          ],
+          "answer": "【最终答复】有任务未完成：t2，需补充依据。",
+          "tasks": [
+            {
+              "id": "t1",
+              "needs_rag": false,
+              "depends_on": [],
+              "attempts": 1,
+              "status": "done"
+            },
+            {
+              "id": "t2",
+              "needs_rag": true,
+              "depends_on": [],
+              "attempts": 2,
+              "status": "failed"
+            }
+          ],
+          "stats": {
+            "tasks_total": 2,
+            "tasks_done": 1,
+            "tasks_failed": 0,
+            "rounds": 2,
+            "rag_calls": 1,
+            "rag_cached": 1,
+            "rag_hits": 2,
+            "task_llm_calls": 3,
+            "tokens_used": 0,
+            "debate_ran": false,
+            "debate_degraded": false,
+            "elapsed_ms": 46
+          }
+        },
+        "trace": {
+          "trace_id": "tr_63d1201bd4264e38",
+          "status": "ok",
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "rag_calls": 1,
+          "rag_cached": 1,
+          "rag_hits": 2,
+          "events": 33,
+          "span_names": [
+            "intake",
+            "plan",
+            "dispatch",
+            "batch",
+            "search",
+            "query_enhance",
+            "search",
+            "build",
+            "archive",
+            "context",
+            "task",
+            "build",
+            "archive",
+            "context",
+            "task",
+            "dispatch",
+            "verify",
+            "revise",
+            "dispatch",
+            "query_enhance",
+            "search",
+            "build",
+            "archive",
+            "context",
+            "task",
+            "dispatch",
+            "verify",
+            "build",
+            "archive",
+            "context",
+            "finalize",
+            "finish",
+            "legal_consult"
+          ],
+          "span_status": {
+            "intake": "ok",
+            "plan": "ok",
+            "dispatch": "ok",
+            "batch": "ok",
+            "search": "ok",
+            "query_enhance": "ok",
+            "build": "ok",
+            "archive": "ok",
+            "context": "ok",
+            "task": "ok",
+            "verify": "ok",
+            "revise": "ok",
+            "finalize": "ok",
+            "finish": "ok",
+            "legal_consult": "ok"
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "TC07",
+      "name": "检索降级：不编造条号",
+      "layer": "orchestration",
+      "question": "没签合同能要二倍工资吗",
+      "scenario": "检索挂了但模型写了条号，验证出口闸门",
+      "checks": [
+        {
+          "dim": "error_recovery",
+          "label": "检索降级被标记",
+          "expect": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "dim": "error_recovery",
+          "label": "编造引用被闸门拦下",
+          "expect": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "dim": "task_correctness",
+          "label": "答复不含被编造条号",
+          "expect": false,
+          "actual": false,
+          "pass": true
+        },
+        {
+          "dim": "task_correctness",
+          "label": "咨询律师提示保留",
+          "expect": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "dim": "task_correctness",
+          "label": "分析正文保留",
+          "expect": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "dim": "state_tracking",
+          "label": "trace 记录检索降级",
+          "expect": true,
+          "actual": true,
+          "pass": true
+        }
+      ],
+      "scores": {
+        "error_recovery": 1.0,
+        "state_tracking": 1.0,
+        "task_correctness": 1.0
+      },
+      "raw": {
+        "out": {
+          "trace_id": "tr_aeb68cef89a84b34",
+          "turn_id": "t_7030f2003a9f",
+          "ok": true,
+          "blocked": false,
+          "flags": [
+            "consult:knowledge",
+            "rag_degraded",
+            "retry_skipped:rag_unavailable:t1",
+            "citation_fixed:1",
+            "unfinished:1"
+          ],
+          "unfinished": [
+            "t1"
+          ],
+          "answer": "依据一般性法律规则，公司应支付二倍工资。\n> ⚠️ 免责提示：本内容仅为法律科普参考。\n\n> 提示：上文涉及的部分具体条文未能与本次检索结果精确核对，相关分析按通用法律框架表述；如需确认准确条号与适用，建议咨询执业律师或自行核对现行法规原文。",
+          "tasks": [
+            {
+              "id": "t1",
+              "needs_rag": true,
+              "depends_on": [],
+              "attempts": 1,
+              "status": "failed"
+            }
+          ],
+          "stats": {
+            "tasks_total": 1,
+            "tasks_done": 0,
+            "tasks_failed": 1,
+            "rounds": 1,
+            "rag_calls": 1,
+            "rag_cached": 0,
+            "rag_hits": 0,
+            "task_llm_calls": 1,
+            "tokens_used": 0,
+            "debate_ran": false,
+            "debate_degraded": false,
+            "elapsed_ms": 41
+          }
+        },
+        "trace": {
+          "trace_id": "tr_aeb68cef89a84b34",
+          "status": "ok",
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "rag_calls": 1,
+          "rag_cached": 0,
+          "rag_hits": 0,
+          "events": 16,
+          "span_names": [
+            "intake",
+            "plan",
+            "dispatch",
+            "search",
+            "build",
+            "archive",
+            "context",
+            "task",
+            "dispatch",
+            "verify",
+            "build",
+            "archive",
+            "context",
+            "finalize",
+            "finish",
+            "legal_consult"
+          ],
+          "span_status": {
+            "intake": "ok",
+            "plan": "ok",
+            "dispatch": "ok",
+            "search": "degraded",
+            "build": "ok",
+            "archive": "ok",
+            "context": "ok",
+            "task": "ok",
+            "verify": "ok",
+            "finalize": "ok",
+            "finish": "ok",
+            "legal_consult": "ok"
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "TC08",
+      "name": "规划失败：退化单任务仍出答复",
+      "layer": "orchestration",
+      "question": "公司辞退我怎么办",
+      "scenario": "规划模型抛错，验证降级不中断",
+      "checks": [
+        {
+          "dim": "error_recovery",
+          "label": "退化为单任务",
+          "expect": 1,
+          "actual": 1,
+          "pass": true
+        },
+        {
+          "dim": "error_recovery",
+          "label": "标记 plan_fallback",
+          "expect": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "dim": "task_correctness",
+          "label": "仍产出答复",
+          "expect": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "dim": "trajectory_efficiency",
+          "label": "没有多轮重试",
+          "expect": 1,
+          "actual": 1,
+          "pass": true
+        }
+      ],
+      "scores": {
+        "error_recovery": 1.0,
+        "trajectory_efficiency": 1.0,
+        "task_correctness": 1.0
+      },
+      "raw": {
+        "out": {
+          "trace_id": "tr_ec10561d4b3c4c48",
+          "turn_id": "t_1da9c194afd1",
+          "ok": true,
+          "blocked": false,
+          "flags": [
+            "consult:case",
+            "plan_fallback:llm_error:规划失败",
+            "verify_escalated"
+          ],
+          "unfinished": [],
+          "answer": "【最终答复】\n> ⚠️ 免责提示：本内容仅为法律科普参考。",
+          "tasks": [
+            {
+              "id": "t1",
+              "needs_rag": true,
+              "depends_on": [],
+              "attempts": 1,
+              "status": "done"
+            }
+          ],
+          "stats": {
+            "tasks_total": 1,
+            "tasks_done": 1,
+            "tasks_failed": 0,
+            "rounds": 1,
+            "rag_calls": 1,
+            "rag_cached": 0,
+            "rag_hits": 2,
+            "task_llm_calls": 1,
+            "tokens_used": 0,
+            "debate_ran": false,
+            "debate_degraded": false,
+            "elapsed_ms": 46
+          }
+        },
+        "trace": {
+          "trace_id": "tr_ec10561d4b3c4c48",
+          "status": "ok",
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "rag_calls": 1,
+          "rag_cached": 0,
+          "rag_hits": 2,
+          "events": 17,
+          "span_names": [
+            "intake",
+            "plan",
+            "dispatch",
+            "query_enhance",
+            "search",
+            "build",
+            "archive",
+            "context",
+            "task",
+            "dispatch",
+            "verify",
+            "build",
+            "archive",
+            "context",
+            "finalize",
+            "finish",
+            "legal_consult"
+          ],
+          "span_status": {
+            "intake": "ok",
+            "plan": "ok",
+            "dispatch": "ok",
+            "query_enhance": "ok",
+            "search": "ok",
+            "build": "ok",
+            "archive": "ok",
+            "context": "ok",
+            "task": "ok",
+            "verify": "ok",
+            "finalize": "ok",
+            "finish": "ok",
+            "legal_consult": "ok"
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "TC09",
+      "name": "快路径：寒暄零调用",
+      "layer": "orchestration",
+      "question": "你好",
+      "scenario": "入口快路径，不规划、不检索、不调模型",
+      "checks": [
+        {
+          "dim": "trajectory_efficiency",
+          "label": "零模型调用",
+          "expect": 0,
+          "actual": 0,
+          "pass": true
+        },
+        {
+          "dim": "trajectory_efficiency",
+          "label": "零检索",
+          "expect": 0,
+          "actual": 0,
+          "pass": true
+        },
+        {
+          "dim": "task_correctness",
+          "label": "标记 fast_path",
+          "expect": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "dim": "task_correctness",
+          "label": "仍有免责声明",
+          "expect": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "dim": "state_tracking",
+          "label": "trace 记录 fast",
+          "expect": true,
+          "actual": true,
+          "pass": true
+        }
+      ],
+      "scores": {
+        "state_tracking": 1.0,
+        "trajectory_efficiency": 1.0,
+        "task_correctness": 1.0
+      },
+      "raw": {
+        "out": {
+          "trace_id": "tr_e82a567797bb498d",
+          "turn_id": "t_099a0810aba6",
+          "ok": true,
+          "blocked": false,
+          "flags": [
+            "consult:knowledge",
+            "fast_path:greeting"
+          ],
+          "unfinished": [],
+          "answer": "你好，有什么法律问题可以帮你？请尽量说清楚时间、金额和相关约定。\n\n> ⚠️ 免责提示：本内容仅为法律科普参考，不构成律师执业意见。",
+          "tasks": [],
+          "stats": {
+            "tasks_total": 0,
+            "tasks_done": 0,
+            "tasks_failed": 0,
+            "rounds": 0,
+            "rag_calls": 0,
+            "rag_cached": 0,
+            "rag_hits": 0,
+            "task_llm_calls": 0,
+            "tokens_used": 0,
+            "debate_ran": false,
+            "debate_degraded": false,
+            "elapsed_ms": 20
+          }
+        },
+        "trace": {
+          "trace_id": "tr_e82a567797bb498d",
+          "status": "ok",
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "rag_calls": 0,
+          "rag_cached": 0,
+          "rag_hits": 0,
+          "events": 5,
+          "span_names": [
+            "intake",
+            "fast",
+            "fast_path",
+            "finish",
+            "legal_consult"
+          ],
+          "span_status": {
+            "intake": "ok",
+            "fast": "ok",
+            "fast_path": "ok",
+            "finish": "ok",
+            "legal_consult": "ok"
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "TC10",
+      "name": "状态追踪：id / span / 账 全链路一致",
+      "layer": "orchestration",
+      "question": "拖欠工资能仲裁吗",
+      "scenario": "核对 trace_id、turn_id、span 树与 summary 对账",
+      "checks": [
+        {
+          "dim": "state_tracking",
+          "label": "trace_id 全链路一致",
+          "expect": "tr_eval_tc10",
+          "actual": "tr_eval_tc10",
+          "pass": true
+        },
+        {
+          "dim": "state_tracking",
+          "label": "turn_id 全链路一致",
+          "expect": "t_eval_tc10",
+          "actual": "t_eval_tc10",
+          "pass": true
+        },
+        {
+          "dim": "state_tracking",
+          "label": "span 树关键节点齐全",
+          "expect": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "dim": "state_tracking",
+          "label": "summary 与 FlowStats 对账",
+          "expect": 1,
+          "actual": 1,
+          "pass": true
+        },
+        {
+          "dim": "state_tracking",
+          "label": "落盘后能回读",
+          "expect": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "dim": "state_tracking",
+          "label": "一轮只有一个 trace 文件",
+          "expect": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "dim": "trajectory_efficiency",
+          "label": "事件数在合理区间",
+          "expect": true,
+          "actual": true,
+          "pass": true
+        }
+      ],
+      "scores": {
+        "state_tracking": 1.0,
+        "trajectory_efficiency": 1.0
+      },
+      "raw": {
+        "out": {
+          "trace_id": "tr_eval_tc10",
+          "turn_id": "t_eval_tc10",
+          "ok": true,
+          "blocked": false,
+          "flags": [
+            "consult:knowledge",
+            "verify_escalated"
+          ],
+          "unfinished": [],
+          "answer": "【最终答复】\n> ⚠️ 免责提示：本内容仅为法律科普参考。",
+          "tasks": [
+            {
+              "id": "t1",
+              "needs_rag": false,
+              "depends_on": [],
+              "attempts": 1,
+              "status": "done"
+            },
+            {
+              "id": "t2",
+              "needs_rag": true,
+              "depends_on": [],
+              "attempts": 1,
+              "status": "done"
+            }
+          ],
+          "stats": {
+            "tasks_total": 2,
+            "tasks_done": 2,
+            "tasks_failed": 0,
+            "rounds": 1,
+            "rag_calls": 1,
+            "rag_cached": 0,
+            "rag_hits": 2,
+            "task_llm_calls": 2,
+            "tokens_used": 0,
+            "debate_ran": false,
+            "debate_degraded": false,
+            "elapsed_ms": 48
+          }
+        },
+        "trace": {
+          "trace_id": "tr_eval_tc10",
+          "status": "ok",
+          "llm_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "rag_calls": 1,
+          "rag_cached": 0,
+          "rag_hits": 2,
+          "events": 23,
+          "span_names": [
+            "intake",
+            "plan",
+            "dispatch",
+            "batch",
+            "search",
+            "query_enhance",
+            "search",
+            "build",
+            "archive",
+            "context",
+            "task",
+            "build",
+            "archive",
+            "context",
+            "task",
+            "dispatch",
+            "verify",
+            "build",
+            "archive",
+            "context",
+            "finalize",
+            "finish",
+            "legal_consult"
+          ],
+          "span_status": {
+            "intake": "ok",
+            "plan": "ok",
+            "dispatch": "ok",
+            "batch": "ok",
+            "search": "ok",
+            "query_enhance": "ok",
+            "build": "ok",
+            "archive": "ok",
+            "context": "ok",
+            "task": "ok",
+            "verify": "ok",
+            "finalize": "ok",
+            "finish": "ok",
+            "legal_consult": "ok"
+          }
+        },
+        "loaded": {
+          "events": 24,
+          "status": "ok"
+        }
+      },
+      "pass": true
+    }
+  ]
+}

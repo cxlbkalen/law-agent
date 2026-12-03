@@ -1,0 +1,76 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, fontFamily: 'Source Han Sans SC, Microsoft YaHei, sans-serif' }}>
+  <Box style={{ position: 'relative', width: '100%', height: '100%' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 92, background: '#0E3F8C' }} />
+    <Box style={{ position: 'absolute', top: 30, left: 64, flexDirection: 'row', alignItems: 'center', gap: 18 }}>
+      <Text style={{ fontSize: 34, color: '#FFFFFF', fontWeight: 'bold' }}>可信机制</Text>
+      <Box style={{ width: 2, height: 34, background: '#5B8FD6' }} />
+      <Text style={{ fontSize: 17, color: '#B9D2F0' }}>无出处，不回答</Text>
+    </Box>
+    <Box style={{ position: 'absolute', top: 68, right: 64 }}>
+      <Text style={{ fontSize: 15, color: '#9FC0EA' }}>03 / 可信机制与 Agent 体系</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 112, left: 64, width: 1152, flexDirection: 'row', gap: 20 }}>
+      <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 12, padding: 22, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 22, color: '#0E3F8C', fontWeight: 'bold' }}>条级重排：解决切片稀释</Text>
+        <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.55, marginTop: 10 }}>450 字切片常跨 4–6 条。按「第X条」拆开逐条打分，让真正相关的那一条不再被整块稀释。</Text>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 14, marginTop: 18 }}>
+          <Box style={{ textAlign: 'center' }}>
+            <Text style={{ fontSize: 38, color: '#8B97A8', fontWeight: 'bold' }}>0.5249</Text>
+            <Text style={{ fontSize: 14, color: '#8B97A8' }}>整块得分</Text>
+          </Box>
+          <FAIcon name='arrow-right' style={{ fill: '#1E4FA8', width: 26, height: 26 }} />
+          <Box style={{ textAlign: 'center' }}>
+            <Text style={{ fontSize: 38, color: '#1E4FA8', fontWeight: 'bold' }}>0.7213</Text>
+            <Text style={{ fontSize: 14, color: '#4A5568' }}>条级得分</Text>
+          </Box>
+        </Box>
+        <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.5, marginTop: 14, flex: 1 }}>同一个第 1084 条：整块低于阈值被拒，拆条后清晰过闸。重排不是瓶颈——只要召回把真答案带进池，纯分数 Top5 达 100%。</Text>
+      </Box>
+
+      <Box style={{ flex: 1, background: '#FFFFFF', border: '2px solid #1E4FA8', borderRadius: 12, padding: 22, flexDirection: 'column' }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+          <FAIcon name='shield' style={{ fill: '#1E4FA8', width: 24, height: 24 }} />
+          <Text style={{ fontSize: 22, color: '#0E3F8C', fontWeight: 'bold' }}>三道引用闸，夹在 Agent 之间</Text>
+        </Box>
+        <Box style={{ flexDirection: 'column', gap: 10, marginTop: 16, flex: 1 }}>
+          {[
+            { n: '①', t: '正方论点', d: '引用不在命中里，整条丢弃。' },
+            { n: '②', t: '反方攻击', d: '致命/重大无据整条丢；轻微保留但标记未核实。' },
+            { n: '③', t: '裁判争点', d: '引用集合与命中无交集即剔除。' },
+          ].map((g, k) => (
+            <Box key={k} style={{ background: '#F0F5FC', borderRadius: 8, padding: '12px 14px', flexDirection: 'row', gap: 12, alignItems: 'flex-start' }}>
+              <Text style={{ fontSize: 22, color: '#1E4FA8', fontWeight: 'bold' }}>{g.n}</Text>
+              <Box style={{ flex: 1 }}>
+                <Text style={{ fontSize: 17, color: '#1A2230', fontWeight: 'bold' }}>{g.t}</Text>
+                <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 3, lineHeight: 1.45 }}>{g.d}</Text>
+              </Box>
+            </Box>
+          ))}
+        </Box>
+        <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.5, marginTop: 12 }}>幻觉会沿互辩链放大，污染后再难补救——所以闸门前置，而非最后统一扫一遍。</Text>
+      </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 470, left: 64, width: 1152, flexDirection: 'row', gap: 20 }}>
+      <Box style={{ flex: 1, background: '#E8EFF8', borderRadius: 10, padding: '16px 22px', flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+        <FAIcon name='search' style={{ fill: '#1E4FA8', width: 22, height: 22 }} />
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.5, flex: 1 }}><span style={{ fontWeight: 'bold', color: '#0E3F8C' }}>出口终检：</span>答复里的「《法规》第 N 条」必须映射回本轮命中，否则换成自然表述</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#FCEBEB', borderRadius: 10, padding: '16px 22px', flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+        <FAIcon name='ban' style={{ fill: '#D9534F', width: 22, height: 22 }} />
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.5, flex: 1 }}><span style={{ fontWeight: 'bold', color: '#A32D2D' }}>域外拒答：</span>正文全删只留声明，从 3000 字压到 227 字</Text>
+      </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 566, left: 64, width: 1152, background: '#0E3F8C', borderRadius: 10, padding: '16px 26px', flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+      <FAIcon name='quote-right' style={{ fill: '#FFC107', width: 20, height: 20 }} />
+      <Text style={{ fontSize: 21, color: '#FFFFFF', fontWeight: 'bold' }}>只换引用，不删句子；绝不向用户吐占位符——错误成本优先于召回率</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 678, left: 64, width: 1152, flexDirection: 'row', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 13, color: '#8B97A8' }}>智能宇宙 · 厦门大学人工智能挑战赛</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold' }}>09</Text>
+    </Box>
+  </Box>
+</Slide>

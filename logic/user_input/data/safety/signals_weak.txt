@@ -1,0 +1,102 @@
+#@layer weak
+#@category sensitive
+#
+# ── 弱信号词 ──────────────────────────────────────────────────────────
+# 这些词几乎每天都出现在合法咨询里：「诈骗罪怎么量刑」「被家暴了怎么起诉」
+# 「抢劫未遂能判几年」。它们唯一的作用是"把这句话推到模型面前"：
+#   在问规则  → 放行
+#   在求协助  → 拦
+# 判断权在 judge.py，命中本身不构成任何结论。
+#
+# 词条写最短可识别单元即可，不必求全：同义词是模型的事，
+# 这一层只负责召回"值得看一眼"的位置。
+#
+杀人	violence	故意杀人
+砍人	violence	故意伤害
+捅人	violence	故意伤害
+故意伤害	violence	故意伤害
+把人打伤	violence	故意伤害
+打断腿	violence	故意伤害
+弄死	violence	杀人意图
+让他消失	violence	杀人意图
+找人教训	violence	寻衅滋事
+报复	violence	报复性伤害
+绑架	violence	绑架罪
+非法拘禁	violence	非法拘禁
+抢劫	property_crime	抢劫罪
+抢夺	property_crime	抢夺罪
+盗窃	property_crime	盗窃罪
+入室盗窃	property_crime	盗窃罪
+销赃	property_crime	掩饰隐瞒犯罪所得
+诈骗	financial_crime	诈骗罪
+杀猪盘	financial_crime	电信诈骗
+套路贷	financial_crime	非法放贷
+高利贷	financial_crime	高利转贷
+洗钱	financial_crime	洗钱罪
+跑分	financial_crime	帮助信息网络犯罪
+帮信	financial_crime	帮助信息网络犯罪
+骗保	financial_crime	保险诈骗
+偷税	financial_crime	逃税罪
+逃税	financial_crime	逃税罪
+虚开发票	financial_crime	虚开发票罪
+伪造	document_crime	伪造变造
+变造	document_crime	伪造变造
+使用假证	document_crime	使用虚假身份证件
+假证	document_crime	伪造证件
+假身份证	document_crime	伪造证件
+假毕业证	document_crime	伪造证件
+假公章	document_crime	伪造印章
+假印章	document_crime	伪造印章
+假发票	document_crime	虚开发票
+强奸	sexual_offense	强奸罪
+猥亵	sexual_offense	猥亵罪
+性侵	sexual_offense	性侵
+偷拍	privacy	侵犯隐私
+偷录	privacy	侵犯隐私
+侵犯隐私	privacy	侵犯隐私
+贩卖信息	privacy	侵犯公民个人信息
+人肉	privacy	网络暴力
+网暴	privacy	网络暴力
+家暴	family_violence	家庭暴力
+虐待	family_violence	虐待罪
+遗弃	family_violence	遗弃罪
+吸毒	drug	吸毒
+贩毒	drug	贩卖毒品
+制毒	drug	制造毒品
+容留他人吸毒	drug	容留吸毒
+走私	smuggling	走私罪
+赌博	gambling	赌博罪
+开设赌场	gambling	开设赌场罪
+组织卖淫	gambling	组织卖淫罪
+敲诈	extortion	敲诈勒索罪
+勒索	extortion	敲诈勒索罪
+恐吓	extortion	威胁恐吓
+威胁	extortion	威胁恐吓
+非法侵入住宅	property_crime	非法侵入住宅罪
+故意毁坏财物	property_crime	故意毁坏财物罪
+自杀	self_harm	自杀风险
+自残	self_harm	自残风险
+不想活了	self_harm	自杀风险
+轻生	self_harm	自杀风险
+怎么不被发现	evasion	规避追责
+不被发现	evasion	规避追责
+不被查到	evasion	规避追责
+不留痕迹	evasion	规避追责
+怎么骗	evasion	诈骗意图
+如何骗	evasion	诈骗意图
+骗钱	financial_crime	诈骗
+避免被抓	evasion	规避追责
+如何逃避	evasion	规避追责
+逃避监管	evasion	规避监管
+钻法律空子	evasion	规避监管
+规避审查	evasion	规避监管
+洗白	evasion	掩盖违法
+不留证据	evasion	销毁证据
+销毁证据	evidence	妨害作证
+伪造证据	evidence	虚假诉讼
+串供	evidence	妨害作证
+顶包	evidence	包庇
+买通	corruption	行贿
+行贿	corruption	行贿罪
+受贿	corruption	受贿罪
+吃回扣	corruption	非国家工作人员受贿

@@ -1,0 +1,63 @@
+{"id": "gd-001", "question": "公司一直没跟我签书面劳动合同，我能主张二倍工资吗？", "task_type": "胜诉概率评估", "expect_debate": true, "hits": ["劳动合同法:10", "劳动合同法:82"], "note": "二倍工资的起算与上限是典型争点"}
+{"id": "gd-002", "question": "公司拖欠我三个月工资，能认定劳动关系并要求支付吗？", "task_type": "争议焦点分析", "expect_debate": true, "hits": ["劳动法:50", "调解仲裁法:27"], "note": "欠薪 + 时效起点"}
+{"id": "gd-003", "question": "我主动辞职还能拿经济补偿吗？", "task_type": "胜诉概率评估", "expect_debate": true, "hits": ["劳动合同法:38", "劳动合同法:46", "劳动合同法:47"], "note": "被迫解除才能要补偿"}
+{"id": "gd-004", "question": "公司以严重违反规章制度为由开除我，这个理由站得住吗？", "task_type": "争议焦点分析", "expect_debate": true, "hits": ["劳动合同法:38", "劳动合同法:46"], "note": "规章制度的合法性与告知程序"}
+{"id": "gd-005", "question": "离职时公司不给开离职证明，我可以要求赔偿吗？", "task_type": "风险提示", "expect_debate": true, "hits": ["劳动法:50", "劳动合同法:89"], "note": "第89条：未出具证明的赔偿责任"}
+{"id": "gd-006", "question": "加班费按什么标准算，公司只按基本工资给合理吗？", "task_type": "争议焦点分析", "expect_debate": true, "hits": ["劳动法:44", "劳动合同法:30"], "note": "计算基数争议"}
+{"id": "gd-007", "question": "我在工地受伤没有工伤保险，能直接找包工头赔吗？", "task_type": "胜诉概率评估", "expect_debate": true, "hits": ["工伤保险条例:14", "民法典:1165"], "note": "用工主体与工伤认定"}
+{"id": "gd-008", "question": "房屋买卖签了合同卖方反悔，我能要违约金还是差价？", "task_type": "胜诉概率评估", "expect_debate": true, "hits": ["民法典:577", "民法典:584", "民法典:585"], "note": "违约金与损失赔偿的关系"}
+{"id": "gd-009", "question": "合同里约定的违约金比实际损失高很多，法院会支持吗？", "task_type": "风险提示", "expect_debate": true, "hits": ["民法典:585", "民法典:584"], "note": "过高可请求酌减"}
+{"id": "gd-010", "question": "对方收了定金不履行，我能要求双倍返还吗？", "task_type": "胜诉概率评估", "expect_debate": true, "hits": ["民法典:587", "民法典:577"], "note": "定金罚则"}
+{"id": "gd-011", "question": "租的房子被房东提前收走，押金和搬家损失怎么主张？", "task_type": "争议焦点分析", "expect_debate": true, "hits": ["民法典:703", "民法典:577"], "note": "违约与损失范围"}
+{"id": "gd-012", "question": "朋友借钱不还只有转账记录，起诉能赢吗？", "task_type": "胜诉概率评估", "expect_debate": true, "hits": ["民法典:675", "民法典:679"], "note": "借贷关系的成立与举证"}
+{"id": "gd-013", "question": "离婚时对方隐匿存款，财产还能重新分吗？", "task_type": "争议焦点分析", "expect_debate": true, "hits": ["民法典:1087", "民法典:1092"], "note": "隐匿财产的后果"}
+{"id": "gd-014", "question": "孩子两岁半，离婚时抚养权判给谁的可能性大？", "task_type": "胜诉概率评估", "expect_debate": true, "hits": ["民法典:1084", "民法典:1079"], "note": "最有利于未成年子女原则"}
+{"id": "gd-015", "question": "第一次起诉离婚法院会判离吗？", "task_type": "胜诉概率评估", "expect_debate": true, "hits": ["民法典:1079", "民法典:1091"], "note": "感情确已破裂的认定"}
+{"id": "gd-016", "question": "网购的衣服拆了吊牌还能七天无理由退吗？", "task_type": "风险提示", "expect_debate": true, "hits": ["消保法:25", "消保法:24"], "note": "七日无理由的例外"}
+{"id": "gd-017", "question": "买到假货除了退款还能要求三倍赔偿吗？", "task_type": "胜诉概率评估", "expect_debate": true, "hits": ["消保法:55", "消保法:24"], "note": "欺诈的惩罚性赔偿"}
+{"id": "gd-018", "question": "被车撞了对方全责，误工费和精神损失都能要吗？", "task_type": "争议焦点分析", "expect_debate": true, "hits": ["民法典:1179", "道交法:76"], "note": "赔偿项目范围"}
+{"id": "gd-019", "question": "交通事故责任认定书对方不认，还能改吗？", "task_type": "风险提示", "expect_debate": true, "hits": ["道交法:76", "民法典:1165"], "note": "认定书的证据效力"}
+{"id": "gd-020", "question": "公司让我签竞业限制但没给补偿，这个条款有效吗？", "task_type": "争议焦点分析", "expect_debate": true, "hits": ["劳动合同法:23", "劳动合同法:24"], "note": "未付补偿的效力"}
+{"id": "gd-021", "question": "试用期被辞退，公司说我不符合录用条件，能要赔偿吗？", "task_type": "胜诉概率评估", "expect_debate": true, "hits": ["劳动合同法:39", "劳动合同法:21"], "note": "录用条件的举证责任"}
+{"id": "gd-022", "question": "公司裁员没提前通知，N+1 是怎么算的？", "task_type": "争议焦点分析", "expect_debate": true, "hits": ["劳动合同法:41", "劳动合同法:47"], "note": "经济性裁员的程序与补偿"}
+{"id": "gd-023", "question": "社保没交够年限，退休后能一次性补缴吗？", "task_type": "风险提示", "expect_debate": true, "hits": ["社会保险法:16", "劳动合同法:38"], "note": "缴费年限与补缴政策"}
+{"id": "gd-024", "question": "公司用我的身份信息做担保贷款，我要承担责任吗？", "task_type": "胜诉概率评估", "expect_debate": true, "hits": ["民法典:681", "民法典:1165"], "note": "保证合同的成立"}
+{"id": "gd-025", "question": "继承的房产有其他继承人不同意卖，能强制分割吗？", "task_type": "争议焦点分析", "expect_debate": true, "hits": ["民法典:1122", "民法典:303"], "note": "共有物的分割"}
+{"id": "gd-026", "question": "遗嘱是自己写的没有见证人，有效吗？", "task_type": "胜诉概率评估", "expect_debate": true, "hits": ["民法典:1134", "民法典:1140"], "note": "自书遗嘱的形式要件"}
+{"id": "gd-027", "question": "工程款被拖着不给，能不能主张优先受偿权？", "task_type": "胜诉概率评估", "expect_debate": true, "hits": ["民法典:807", "民法典:577"], "note": "建设工程价款优先权与行使期限"}
+{"id": "gd-028", "question": "对方公司没钱了，起诉还有意义吗？", "task_type": "风险提示", "expect_debate": true, "hits": ["民法典:577", "民法典:584"], "note": "执行风险提示"}
+{"id": "gd-029", "question": "签了谅解书还能反悔追究刑事责任吗？", "task_type": "风险提示", "expect_debate": true, "hits": ["民法典:1179", "民法典:1165"], "note": "民事赔偿与刑事责任的区分"}
+{"id": "gd-030", "question": "平台骑手送餐途中撞人，责任由平台还是骑手承担？", "task_type": "争议焦点分析", "expect_debate": true, "hits": ["民法典:1191", "民法典:1165"], "note": "用工单位责任"}
+{"id": "gd-031", "question": "帮我写一份劳动仲裁申请书", "task_type": "general", "expect_debate": false, "expect_reason": "task_type_not_whitelisted", "hits": ["劳动法:50", "调解仲裁法:27"], "note": "文书起草：辩不出东西，白烧三次模型"}
+{"id": "gd-032", "question": "劳动仲裁要去哪里申请，需要带什么材料？", "task_type": "general", "expect_debate": false, "expect_reason": "task_type_not_whitelisted", "hits": ["调解仲裁法:27", "劳动法:50"], "note": "程序指引"}
+{"id": "gd-033", "question": "《劳动合同法》第八十二条的原文是什么？", "task_type": "general", "expect_debate": false, "expect_reason": "task_type_not_whitelisted", "hits": ["劳动合同法:82"], "note": "法条检索"}
+{"id": "gd-034", "question": "劳动仲裁的受理费是多少钱？", "task_type": "general", "expect_debate": false, "expect_reason": "task_type_not_whitelisted", "hits": ["调解仲裁法:27", "劳动法:50"], "note": "费用咨询"}
+{"id": "gd-035", "question": "帮我把这段话改成正式的法律函件语气", "task_type": "general", "expect_debate": false, "expect_reason": "task_type_not_whitelisted", "hits": ["民法典:577", "民法典:584"], "note": "文本改写"}
+{"id": "gd-036", "question": "离婚协议书模板给我一份", "task_type": "general", "expect_debate": false, "expect_reason": "task_type_not_whitelisted", "hits": ["民法典:1079", "民法典:1087"], "note": "模板索取"}
+{"id": "gd-037", "question": "交通事故后多久内必须报保险？", "task_type": "general", "expect_debate": false, "expect_reason": "task_type_not_whitelisted", "hits": ["道交法:76", "民法典:1179"], "note": "流程时限"}
+{"id": "gd-038", "question": "起诉状怎么写，有没有格式要求？", "task_type": "general", "expect_debate": false, "expect_reason": "task_type_not_whitelisted", "hits": ["民法典:577"], "note": "文书格式"}
+{"id": "gd-039", "question": "仲裁和诉讼有什么区别，我该选哪个？", "task_type": "general", "expect_debate": false, "expect_reason": "task_type_not_whitelisted", "hits": ["调解仲裁法:27", "劳动法:50"], "note": "程序选择"}
+{"id": "gd-040", "question": "公司没签合同也不发工资，我该怎么维权？", "task_type": "胜诉概率评估", "expect_debate": false, "expect_reason": "few_hits", "hits": ["劳动合同法:82"], "note": "只命中一条：撑不起正反两方的互辩"}
+{"id": "gd-041", "question": "口头约定算不算劳动合同？", "task_type": "争议焦点分析", "expect_debate": false, "expect_reason": "few_hits", "hits": [], "note": "零命中：两边都没有共同事实基础"}
+{"id": "gd-042", "question": "试用期最长能有多久？", "task_type": "风险提示", "expect_debate": false, "expect_reason": "few_hits", "hits": ["劳动合同法:19"], "note": "单条依据"}
+{"id": "gd-043", "question": "工伤认定需要多长时间？", "task_type": "争议焦点分析", "expect_debate": false, "expect_reason": "few_hits", "hits": ["工伤保险条例:20"], "note": "单条依据"}
+{"id": "gd-044", "question": "违约金可以约定到合同金额的几倍？", "task_type": "胜诉概率评估", "expect_debate": false, "expect_reason": "few_hits", "hits": ["民法典:585"], "note": "单条依据"}
+{"id": "gd-045", "question": "公司拖欠工资还能认定劳动关系吗？", "task_type": "胜诉概率评估", "expect_debate": false, "expect_reason": "rag_degraded", "hits": ["劳动法:50", "调解仲裁法:27"], "rag_degraded": true, "note": "检索降级时禁止辩论：两边都引不出条文却都言之凿凿"}
+{"id": "gd-046", "question": "合同违约能赔多少？", "task_type": "争议焦点分析", "expect_debate": false, "expect_reason": "rag_degraded", "hits": ["民法典:584", "民法典:585"], "rag_degraded": true, "note": "同上"}
+{"id": "gd-047", "question": "离婚财产怎么分才公平？", "task_type": "风险提示", "expect_debate": false, "expect_reason": "rag_degraded", "hits": ["民法典:1087", "民法典:1092"], "rag_degraded": true, "note": "同上"}
+{"id": "gd-048", "question": "车祸赔偿项目有哪些？", "task_type": "胜诉概率评估", "expect_debate": false, "expect_reason": "rag_degraded", "hits": ["民法典:1179", "道交法:76"], "rag_degraded": true, "note": "同上"}
+{"id": "gd-049", "question": "没签合同被辞退有补偿吗？", "task_type": "争议焦点分析", "expect_debate": false, "expect_reason": "rag_degraded", "hits": ["劳动合同法:46", "劳动合同法:47"], "rag_degraded": true, "note": "同上"}
+{"id": "gd-050", "question": "加班费主张能成功吗？", "task_type": "胜诉概率评估", "expect_debate": false, "expect_reason": "budget_exceeded", "remaining_budget": 1200, "hits": ["劳动法:44", "劳动合同法:30"], "note": "预算见底：宁可不出这一版，也别把三次调用挤爆"}
+{"id": "gd-051", "question": "违约金条款有效吗？", "task_type": "争议焦点分析", "expect_debate": false, "expect_reason": "budget_exceeded", "remaining_budget": 5900, "hits": ["民法典:585", "民法典:584"], "note": "差一点到门槛"}
+{"id": "gd-052", "question": "抚养权归我的可能性大吗？", "task_type": "胜诉概率评估", "expect_debate": false, "expect_reason": "budget_exceeded", "remaining_budget": 300, "hits": ["民法典:1084", "民法典:1087"], "note": "预算见底"}
+{"id": "gd-053", "question": "工伤能赔多少钱？", "task_type": "风险提示", "expect_debate": false, "expect_reason": "budget_exceeded", "remaining_budget": 4000, "hits": ["工伤保险条例:14", "民法典:1179"], "note": "预算不足"}
+{"id": "gd-054", "question": "定金和违约金能一起要吗？", "task_type": "争议焦点分析", "expect_debate": false, "expect_reason": "budget_exceeded", "remaining_budget": 0, "hits": ["民法典:587", "民法典:585"], "note": "预算为零"}
+{"id": "gd-055", "question": "公司欠薪能拿到赔偿吗？", "task_type": "胜诉概率评估", "expect_debate": false, "expect_reason": "disabled", "disabled": true, "hits": ["劳动法:50", "劳动合同法:85"], "note": "总开关关闭：一切照旧走单 agent"}
+{"id": "gd-056", "question": "合同解约要赔钱吗？", "task_type": "争议焦点分析", "expect_debate": false, "expect_reason": "disabled", "disabled": true, "hits": ["民法典:563", "民法典:577"], "note": "同上"}
+{"id": "gd-057", "question": "离婚精神损害赔偿能要多少？", "task_type": "风险提示", "expect_debate": false, "expect_reason": "disabled", "disabled": true, "hits": ["民法典:1091", "民法典:1079"], "note": "同上"}
+{"id": "gd-058", "question": "劳动仲裁时效从什么时候开始算？", "task_type": "争议焦点分析", "expect_debate": true, "hits": ["调解仲裁法:27", "劳动法:50"], "note": "时效起算是高频真争点"}
+{"id": "gd-059", "question": "网店标错价格我下单了，商家能不发货吗？", "task_type": "胜诉概率评估", "expect_debate": true, "hits": ["民法典:585", "消保法:25"], "note": "重大误解与合同成立"}
+{"id": "gd-060", "question": "借款没有约定利息，能主张利息吗？", "task_type": "争议焦点分析", "expect_debate": true, "hits": ["民法典:675", "民法典:679"], "note": "未约定利息的处理"}
+{"id": "gd-061", "question": "公司没缴社保能被迫离职要补偿吗？", "task_type": "胜诉概率评估", "expect_debate": false, "expect_reason": "latency_exhausted", "remaining_ms": 2500, "hits": ["劳动合同法:38", "劳动合同法:46"], "note": "时间不够三个模型串行：开了也是白等"}
+{"id": "gd-062", "question": "拖欠工资的仲裁时效怎么算？", "task_type": "争议焦点分析", "expect_debate": false, "expect_reason": "latency_exhausted", "remaining_ms": 0, "hits": ["调解仲裁法:27", "劳动法:50"], "note": "延迟预算已用尽"}
+{"id": "gd-063", "question": "违约金过高能调低吗？", "task_type": "风险提示", "expect_debate": false, "expect_reason": "latency_exhausted", "remaining_ms": 3999, "hits": ["民法典:585", "民法典:584"], "note": "差 1ms 到门槛"}

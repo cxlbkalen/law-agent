@@ -1,0 +1,30 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, fontFamily: 'Source Han Sans SC, Microsoft YaHei, sans-serif' }}>
+  <Box style={{ position: 'relative', width: '100%', height: '100%' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#0E3F8C' }} />
+    <Box style={{ position: 'absolute', top: 8, left: 0, width: 380, height: 712, background: '#0E3F8C' }} />
+    <Box style={{ position: 'absolute', top: 150, left: 56 }}>
+      <Text style={{ fontSize: 54, color: '#FFFFFF', fontWeight: 'bold', letterSpacing: 4 }}>目录</Text>
+      <Text style={{ fontSize: 20, color: '#9FC0EA', letterSpacing: 3, marginTop: 10, fontFamily: 'Times New Roman, serif' }}>CONTENTS</Text>
+      <Box style={{ width: 96, height: 4, background: '#FFC107', marginTop: 28 }} />
+      <Text style={{ fontSize: 17, color: '#B9D2F0', marginTop: 30, lineHeight: 1.7 }}>从真实痛点出发<br />以可信机制立身<br />用实测数据说话</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 96, left: 440, width: 780, flexDirection: 'column', gap: 30 }}>
+      {[
+        { n: '01', t: '问题与定位', d: '供需失衡、信任危机，以及「AI 初诊分诊台」的产品边界' },
+        { n: '02', t: '技术方案', d: '三库分离的 RAG 底座与八阶段检索全链路' },
+        { n: '03', t: '可信机制与 Agent 体系', d: '引用护栏、用户输入层、记忆上下文与对抗辩论' },
+        { n: '04', t: '成效与团队', d: '实测数据、合规安全、开发计划与分工' },
+      ].map((it, i) => (
+        <Box key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 24, padding: '22px 26px', background: '#F7F9FC', border: '1px solid #E5E7EB', borderRadius: 12 }}>
+          <Text style={{ fontSize: 40, color: '#1E4FA8', fontWeight: 'bold', width: 72 }}>{it.n}</Text>
+          <Box style={{ flex: 1 }}>
+            <Text style={{ fontSize: 26, color: '#0E3F8C', fontWeight: 'bold' }}>{it.t}</Text>
+            <Text style={{ fontSize: 17, color: '#4A5568', marginTop: 8, lineHeight: 1.5 }}>{it.d}</Text>
+          </Box>
+          <FAIcon name='chevron-right' style={{ fill: '#3D7BD9', width: 22, height: 22 }} />
+        </Box>
+      ))}
+    </Box>
+  </Box>
+</Slide>

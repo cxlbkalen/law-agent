@@ -1,0 +1,68 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, fontFamily: 'Source Han Sans SC, Microsoft YaHei, sans-serif' }}>
+  <Box style={{ position: 'relative', width: '100%', height: '100%' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 92, background: '#0E3F8C' }} />
+    <Box style={{ position: 'absolute', top: 30, left: 64, flexDirection: 'row', alignItems: 'center', gap: 18 }}>
+      <Text style={{ fontSize: 34, color: '#FFFFFF', fontWeight: 'bold' }}>产品定位与目标人群</Text>
+      <Box style={{ width: 2, height: 34, background: '#5B8FD6' }} />
+      <Text style={{ fontSize: 17, color: '#B9D2F0' }}>不做万能法律专家</Text>
+    </Box>
+    <Box style={{ position: 'absolute', top: 68, right: 64 }}>
+      <Text style={{ fontSize: 15, color: '#9FC0EA' }}>01 / 问题与定位</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 116, left: 64, width: 1152, background: '#E8EFF8', border: '1px solid #C9D9EF', borderRadius: 12, padding: '18px 26px', flexDirection: 'row', alignItems: 'center', gap: 18 }}>
+      <Text style={{ fontSize: 21, color: '#0E3F8C', fontWeight: 'bold' }}>定位：</Text>
+      <Text style={{ fontSize: 24, color: '#1E4FA8', fontWeight: 'bold', flex: 1 }}>AI 法律初诊分诊台 ＋ 维权流程导航仪</Text>
+      <FAIcon name='compass' style={{ fill: '#1E4FA8', width: 28, height: 28 }} />
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 196, left: 64, width: 430, flexDirection: 'column', gap: 14 }}>
+      <Text style={{ fontSize: 22, color: '#0E3F8C', fontWeight: 'bold', marginBottom: 2 }}>边界清晰：有所为，有所不为</Text>
+      <Box style={{ background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: '16px 20px', flexDirection: 'row', gap: 14, alignItems: 'flex-start' }}>
+        <FAIcon name='times-circle' style={{ fill: '#D9534F', width: 22, height: 22 }} />
+        <Box>
+          <Text style={{ fontSize: 19, color: '#1A2230', fontWeight: 'bold' }}>不做</Text>
+          <Text style={{ fontSize: 17, color: '#4A5568', marginTop: 6, lineHeight: 1.55 }}>不出正式法律意见、不承诺胜诉、不生成法律文书；刑事与重大财产纠纷触发红线，直接转线下律师。</Text>
+        </Box>
+      </Box>
+      <Box style={{ background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: '16px 20px', flexDirection: 'row', gap: 14, alignItems: 'flex-start' }}>
+        <FAIcon name='check-circle' style={{ fill: '#1E4FA8', width: 22, height: 22 }} />
+        <Box>
+          <Text style={{ fontSize: 19, color: '#1A2230', fontWeight: 'bold' }}>只做</Text>
+          <Text style={{ fontSize: 17, color: '#4A5568', marginTop: 6, lineHeight: 1.55 }}>理清法律关系、评估证据充分性、拆解维权流程、给出有出处的初诊参考，并把合适的案件交给真人律师。</Text>
+        </Box>
+      </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 196, left: 522, width: 694 }}>
+      <Text style={{ fontSize: 22, color: '#0E3F8C', fontWeight: 'bold', marginBottom: 14 }}>三类目标人群</Text>
+      <Box style={{ flexDirection: 'column', gap: 12 }}>
+        {[
+          { i: 'user', t: 'C 端 · 打工人 / 租客 / 消费者', d: '劳动纠纷、退租纠纷、消费欺诈——付费能力有限，但需求真实迫切。' },
+          { i: 'briefcase', t: 'B 端 · 小微企业 / 个体户', d: '无力聘请常年法律顾问，需低成本处理合同审查、劳资关系与合规。' },
+          { i: 'users', t: '基层法律服务工作者', d: '社区调解员、法务助理、初年级律师，用于提升法条检索与案情梳理效率。' },
+        ].map((p, k) => (
+          <Box key={k} style={{ flexDirection: 'row', alignItems: 'center', gap: 16, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 10, padding: '16px 18px' }}>
+            <Box style={{ width: 42, height: 42, borderRadius: 10, background: '#E8EFF8', justifyContent: 'center', alignItems: 'center' }}>
+              <FAIcon name={p.i} style={{ fill: '#1E4FA8', width: 22, height: 22 }} />
+            </Box>
+            <Box style={{ flex: 1 }}>
+              <Text style={{ fontSize: 19, color: '#1A2230', fontWeight: 'bold' }}>{p.t}</Text>
+              <Text style={{ fontSize: 16, color: '#4A5568', marginTop: 5, lineHeight: 1.5 }}>{p.d}</Text>
+            </Box>
+          </Box>
+        ))}
+      </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 592, left: 64, width: 1152, background: '#0E3F8C', borderRadius: 10, padding: '16px 26px', flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+      <FAIcon name='handshake' style={{ fill: '#FFC107', width: 22, height: 22 }} />
+      <Text style={{ fontSize: 21, color: '#FFFFFF', fontWeight: 'bold' }}>运行机制：AI 自动化处理 ＋ 真人律师兜底，打通普惠法律服务最后一公里</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 678, left: 64, width: 1152, flexDirection: 'row', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 13, color: '#8B97A8' }}>智能宇宙 · 厦门大学人工智能挑战赛</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold' }}>04</Text>
+    </Box>
+  </Box>
+</Slide>

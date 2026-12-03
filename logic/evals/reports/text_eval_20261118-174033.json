@@ -1,0 +1,54 @@
+{
+  "passed": 2,
+  "total": 2,
+  "tokens": 0,
+  "elapsed_ms": 4000,
+  "results": [
+    {
+      "id": "tx-001",
+      "question": "你好",
+      "expect": "fast",
+      "elapsed_ms": 880,
+      "tokens": 0,
+      "rounds": 0,
+      "tasks": 0,
+      "rag_calls": 0,
+      "rag_hits": 0,
+      "debate": null,
+      "citations_in_answer": 0,
+      "fabricated_citations": 0,
+      "disclaimer": true,
+      "answer_chars": 66,
+      "flags": [
+        "fast_path:greeting"
+      ],
+      "unfinished": [],
+      "answer_head": "你好，有什么法律问题可以帮你？请尽量说清楚时间、金额和相关约定。\n\n> ⚠️ 免责提示：本内容仅为法律科普参考，不构成律师执业意见。",
+      "answer_all": "你好，有什么法律问题可以帮你？请尽量说清楚时间、金额和相关约定。\n\n> ⚠️ 免责提示：本内容仅为法律科普参考，不构成律师执业意见。",
+      "pass": true
+    },
+    {
+      "id": "tx-002",
+      "question": "你能做什么",
+      "expect": "fast",
+      "elapsed_ms": 1037,
+      "tokens": 0,
+      "rounds": 0,
+      "tasks": 0,
+      "rag_calls": 0,
+      "rag_hits": 0,
+      "debate": null,
+      "citations_in_answer": 0,
+      "fabricated_citations": 0,
+      "disclaimer": true,
+      "answer_chars": 105,
+      "flags": [
+        "fast_path:clarify"
+      ],
+      "unfinished": [],
+      "answer_head": "你好，我是法律咨询助手，可以帮你分析劳动争议、合同纠纷、婚姻家事等问题。请描述具体情况（时间、金额、相关约定），我会依据检索到的法条给出分析。\n\n> ⚠️ 免责提示：本内容仅为法律科普参考，不构成律师执业意见。",
+      "answer_all": "你好，我是法律咨询助手，可以帮你分析劳动争议、合同纠纷、婚姻家事等问题。请描述具体情况（时间、金额、相关约定），我会依据检索到的法条给出分析。\n\n> ⚠️ 免责提示：本内容仅为法律科普参考，不构成律师执业意见。",
+      "pass": true
+    }
+  ]
+}

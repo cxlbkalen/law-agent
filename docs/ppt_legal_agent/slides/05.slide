@@ -1,0 +1,52 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, fontFamily: 'Source Han Sans SC, Microsoft YaHei, sans-serif' }}>
+  <Box style={{ position: 'relative', width: '100%', height: '100%' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 92, background: '#0E3F8C' }} />
+    <Box style={{ position: 'absolute', top: 30, left: 64, flexDirection: 'row', alignItems: 'center', gap: 18 }}>
+      <Text style={{ fontSize: 34, color: '#FFFFFF', fontWeight: 'bold' }}>三大应用场景</Text>
+      <Box style={{ width: 2, height: 34, background: '#5B8FD6' }} />
+      <Text style={{ fontSize: 17, color: '#B9D2F0' }}>高频小额 · 有出处 · 可兜底</Text>
+    </Box>
+    <Box style={{ position: 'absolute', top: 68, right: 64 }}>
+      <Text style={{ fontSize: 15, color: '#9FC0EA' }}>01 / 问题与定位</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 112, left: 64, width: 1152, height: 2, background: '#D6DCE5' }} />
+
+    <Box style={{ position: 'absolute', top: 138, left: 64, width: 1152, height: 366 }}>
+      {[
+        { n: '01', i: 'balance-scale', t: '高频小额纠纷初诊', d: '劳动仲裁（欠薪、非法辞退）、退租押金、交通事故理赔、网络消费维权。', act: 'Agent：理清法律关系 · 评估证据链 · 计算赔偿金额' },
+        { n: '02', i: 'clipboard-list', t: '证据清单梳理', d: '针对具体案情反推需收集的证据类型：微信记录、转账凭证、录音规范等。', act: 'Agent：证据反推 · 取证注意事项提示' },
+        { n: '03', i: 'shield', t: '合同 / 协议风险初筛', d: '面向小微企业与自由职业者，审查劳务、租赁、保密协议，标注高风险项。', act: 'Agent：条款审查 · 风险标注 · 修改建议' },
+      ].map((c, k) => (
+        <Box key={k} style={{ position: 'absolute', left: k * 389, top: 0, width: 374, height: 366, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 12, padding: 22, flexDirection: 'column' }}>
+          <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <Text style={{ fontSize: 26, color: '#1E4FA8', fontWeight: 'bold' }}>{c.n}</Text>
+            <Box style={{ width: 40, height: 40, borderRadius: 9, background: '#E8EFF8', justifyContent: 'center', alignItems: 'center' }}>
+              <FAIcon name={c.i} style={{ fill: '#1E4FA8', width: 21, height: 21 }} />
+            </Box>
+          </Box>
+          <Text style={{ fontSize: 22, color: '#0E3F8C', fontWeight: 'bold', marginTop: 16, lineHeight: 1.35 }}>{c.t}</Text>
+          <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.6, marginTop: 14, flex: 1 }}>{c.d}</Text>
+          <Box style={{ background: '#E8EFF8', borderRadius: 8, padding: '10px 12px' }}>
+            <Text style={{ fontSize: 15, color: '#1E4FA8', fontWeight: 'bold', lineHeight: 1.4 }}>{c.act}</Text>
+          </Box>
+        </Box>
+      ))}
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 542, left: 64, width: 1152, background: '#E8EFF8', border: '1px solid #C9D9EF', borderRadius: 10, padding: '12px 24px', flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+      <FAIcon name='times-circle' style={{ fill: '#D9534F', width: 20, height: 20 }} />
+      <Text style={{ fontSize: 18, color: '#1A2230', lineHeight: 1.45 }}><span style={{ fontWeight: 'bold', color: '#0E3F8C' }}>主动收缩边界：</span>不做标准化文书生成，只做有出处的初诊参考与流程导航</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 606, left: 64, width: 1152, background: '#0E3F8C', borderRadius: 10, padding: '14px 26px', flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+      <FAIcon name='arrow-right' style={{ fill: '#FFC107', width: 20, height: 20 }} />
+      <Text style={{ fontSize: 20, color: '#FFFFFF', fontWeight: 'bold' }}>每个场景都遵循同一原则：有依据的初诊参考可以自动化，关键决策交还真人律师</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 678, left: 64, width: 1152, flexDirection: 'row', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 13, color: '#8B97A8' }}>智能宇宙 · 厦门大学人工智能挑战赛</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold' }}>05</Text>
+    </Box>
+  </Box>
+</Slide>

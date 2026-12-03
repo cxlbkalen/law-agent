@@ -1,0 +1,72 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, fontFamily: 'Source Han Sans SC, Microsoft YaHei, sans-serif' }}>
+  <Box style={{ position: 'relative', width: '100%', height: '100%' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 92, background: '#0E3F8C' }} />
+    <Box style={{ position: 'absolute', top: 30, left: 64, flexDirection: 'row', alignItems: 'center', gap: 18 }}>
+      <Text style={{ fontSize: 34, color: '#FFFFFF', fontWeight: 'bold' }}>合规安全与工程哲学</Text>
+      <Box style={{ width: 2, height: 34, background: '#5B8FD6' }} />
+      <Text style={{ fontSize: 17, color: '#B9D2F0' }}>边界写进系统，不藏在文档里</Text>
+    </Box>
+    <Box style={{ position: 'absolute', top: 68, right: 64 }}>
+      <Text style={{ fontSize: 15, color: '#9FC0EA' }}>04 / 后端与成效</Text>
+    </Box>
+
+    <Text style={{ position: 'absolute', top: 106, left: 64, width: 1152, fontSize: 17, color: '#4A5568', lineHeight: 1.5 }}>法律场景里，一次编造法条的代价远高于一次拒答。所以护栏不是文案，而是代码里的硬约定。</Text>
+
+    <Box style={{ position: 'absolute', top: 142, left: 64, width: 1152, flexDirection: 'row', gap: 20 }}>
+      <Box style={{ flex: 1, height: 432, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 12, padding: 20, flexDirection: 'column' }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+          <FAIcon name='balance-scale' style={{ fill: '#1E4FA8', width: 22, height: 22 }} />
+          <Text style={{ fontSize: 21, color: '#0E3F8C', fontWeight: 'bold' }}>合规与数据安全</Text>
+        </Box>
+        <Box style={{ flexDirection: 'column', gap: 10, marginTop: 14, flex: 1 }}>
+          {[
+            { t: '算法备案与资质', d: '按生成式 AI 服务要求备案，模型能力与边界对外可说明。' },
+            { t: '免责声明与转介', d: '定位「初诊分诊」而非法律意见；命中诉讼、刑事等高风险意图即建议咨询执业律师。' },
+            { t: '落盘脱敏与留存', d: '内存留原文供当轮分析，写盘脱敏；trace 14 天 / memory 90 天 / sessions 14 天。' },
+            { t: '删除默认只出清单', d: '必须 --apply 才真删；日期与会话目录严格校验，今天的数据永不裁。' },
+          ].map((x, i) => (
+            <Box key={i} style={{ background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 8, padding: '9px 12px' }}>
+              <Text style={{ fontSize: 16, color: '#1A2230', fontWeight: 'bold' }}>{x.t}</Text>
+              <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.45, marginTop: 3 }}>{x.d}</Text>
+            </Box>
+          ))}
+        </Box>
+      </Box>
+
+      <Box style={{ flex: 1.28, height: 432, background: '#FFFFFF', border: '2px solid #1E4FA8', borderRadius: 12, padding: 20, flexDirection: 'column' }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+          <FAIcon name='cogs' style={{ fill: '#1E4FA8', width: 22, height: 22 }} />
+          <Text style={{ fontSize: 21, color: '#0E3F8C', fontWeight: 'bold' }}>六条工程约定</Text>
+        </Box>
+        <Box style={{ flexDirection: 'column', gap: 7, marginTop: 12, flex: 1 }}>
+          {[
+            { n: '01', t: '层间只走数据结构', d: '模块之间传 TypedDict / dataclass，不传自然语言约定' },
+            { n: '02', t: '公共能力下沉', d: 'LLM、脱敏、追踪、日志收进 lca_core，业务层只调接口' },
+            { n: '03', t: '易变资产放 data', d: '词表、提示词、评测集与数据文件可热替换，不改代码' },
+            { n: '04', t: '埋点不打断业务', d: 'trace / log 全程吞异常：宁可丢一条日志，不丢一次答复' },
+            { n: '05', t: '裁决交给代码', d: '置信度降档、引用校验、终检定稿由规则计算，同 trace 可复现' },
+            { n: '06', t: '降级不抛异常', d: '检索失败回退 FTS，模型超时退规则路径，用户始终有答复' },
+          ].map((x, i) => (
+            <Box key={i} style={{ background: '#F0F5FC', borderRadius: 8, padding: '7px 12px', flexDirection: 'row', gap: 14, alignItems: 'center' }}>
+              <Text style={{ fontSize: 16, color: '#1E4FA8', fontWeight: 'bold', fontFamily: 'monospace' }}>{x.n}</Text>
+              <Box style={{ flex: 1 }}>
+                <Text style={{ fontSize: 16, color: '#1A2230', fontWeight: 'bold' }}>{x.t}</Text>
+                <Text style={{ fontSize: 14, color: '#4A5568', marginTop: 2 }}>{x.d}</Text>
+              </Box>
+            </Box>
+          ))}
+        </Box>
+      </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 600, left: 64, width: 1152, background: '#0E3F8C', borderRadius: 10, padding: '15px 26px', flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+      <FAIcon name='shield' style={{ fill: '#FFC107', width: 20, height: 20 }} />
+      <Text style={{ fontSize: 19, color: '#FFFFFF', fontWeight: 'bold' }}>错误成本优先于召回率；每一次优化都要有实测数字，而不是感觉</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 678, left: 64, width: 1152, flexDirection: 'row', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 13, color: '#8B97A8' }}>智能宇宙 · 厦门大学人工智能挑战赛</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold' }}>14</Text>
+    </Box>
+  </Box>
+</Slide>

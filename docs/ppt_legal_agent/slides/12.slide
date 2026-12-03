@@ -1,0 +1,95 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, fontFamily: 'Source Han Sans SC, Microsoft YaHei, sans-serif' }}>
+  <Box style={{ position: 'relative', width: '100%', height: '100%' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 92, background: '#0E3F8C' }} />
+    <Box style={{ position: 'absolute', top: 30, left: 64, flexDirection: 'row', alignItems: 'center', gap: 18 }}>
+      <Text style={{ fontSize: 34, color: '#FFFFFF', fontWeight: 'bold' }}>后端基座</Text>
+      <Box style={{ width: 2, height: 34, background: '#5B8FD6' }} />
+      <Text style={{ fontSize: 17, color: '#B9D2F0' }}>全链路可观测的单机服务</Text>
+    </Box>
+    <Box style={{ position: 'absolute', top: 68, right: 64 }}>
+      <Text style={{ fontSize: 15, color: '#9FC0EA' }}>04 / 后端与成效</Text>
+    </Box>
+
+    <Text style={{ position: 'absolute', top: 106, left: 64, width: 1152, fontSize: 17, color: '#4A5568', lineHeight: 1.5 }}>一个标识贯穿一轮请求：trace 记调用树，log 记事件，FastAPI 把结果流式送回浏览器——三者共用同一组 ID。</Text>
+
+    <Box style={{ position: 'absolute', top: 142, left: 64, width: 1152, flexDirection: 'row', gap: 18 }}>
+      <Box style={{ flex: 1.2, height: 424, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 12, padding: 20, flexDirection: 'column' }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+          <FAIcon name='link' style={{ fill: '#1E4FA8', width: 22, height: 22 }} />
+          <Text style={{ fontSize: 21, color: '#0E3F8C', fontWeight: 'bold' }}>全链路追踪 · trace</Text>
+        </Box>
+        <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.5, marginTop: 10 }}>结构化 span 树，八类 stage 覆盖一轮全旅程；每个节点记耗时、状态、属性与错误。</Text>
+        <Box style={{ marginTop: 12, height: 128 }}>
+          <svg width={330} height={128} viewBox='0 0 330 128'>
+            <rect x="6" y="12" width="180" height="26" rx="6" fill="#0E3F8C" />
+            <text x="18" y="30" fill="#FFFFFF" fontSize="13" fontFamily="Microsoft YaHei, sans-serif">turn  5.6s</text>
+            <line x1="22" y1="38" x2="22" y2="106" stroke="#9FB8DA" strokeWidth="1.5" />
+            <rect x="34" y="46" width="128" height="24" rx="5" fill="#1E4FA8" />
+            <text x="45" y="63" fill="#FFFFFF" fontSize="12" fontFamily="Microsoft YaHei, sans-serif">retrieval  646ms</text>
+            <rect x="34" y="80" width="164" height="24" rx="5" fill="#3D7BD9" />
+            <text x="45" y="97" fill="#FFFFFF" fontSize="12" fontFamily="Microsoft YaHei, sans-serif">orchestration / llm</text>
+            <text x="212" y="30" fill="#8B97A8" fontSize="12" fontFamily="Microsoft YaHei, sans-serif">tr_ 16hex</text>
+            <text x="212" y="63" fill="#8B97A8" fontSize="12" fontFamily="Microsoft YaHei, sans-serif">t_ 12hex</text>
+            <text x="212" y="97" fill="#8B97A8" fontSize="12" fontFamily="Microsoft YaHei, sans-serif">web- 8hex</text>
+          </svg>
+        </Box>
+        <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.45, marginTop: 8, flex: 1 }}>CLI 支持 tree / stats / clean / prune；磁盘可回读，昨天报错今天仍能查。</Text>
+      </Box>
+
+      <Box style={{ flex: 0.92, height: 424, background: '#FFFFFF', border: '2px solid #1E4FA8', borderRadius: 12, padding: 20, flexDirection: 'column' }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+          <FAIcon name='search' style={{ fill: '#1E4FA8', width: 22, height: 22 }} />
+          <Text style={{ fontSize: 21, color: '#0E3F8C', fontWeight: 'bold' }}>结构化日志 · log</Text>
+        </Box>
+        <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.5, marginTop: 10 }}>一条事件一行 JSON：级别、事件、耗时、关联 ID 与错误，全部可检索。</Text>
+        <Box style={{ flexDirection: 'column', gap: 9, marginTop: 14, flex: 1 }}>
+          {[
+            { k: '①', t: '轮转', d: '10MB × 5 份，磁盘不膨胀' },
+            { k: '②', t: '脱敏', d: '正文默认只记「<N字>」' },
+            { k: '③', t: '互查', d: '同 trace_id 扫全部轮转文件' },
+            { k: '④', t: '容错', d: '写日志失败不打断答复' },
+          ].map((x, i) => (
+            <Box key={i} style={{ background: '#F0F5FC', borderRadius: 8, padding: '10px 12px', flexDirection: 'row', gap: 10, alignItems: 'center' }}>
+              <Text style={{ fontSize: 17, color: '#1E4FA8', fontWeight: 'bold' }}>{x.k}</Text>
+              <Text style={{ fontSize: 15, color: '#1A2230', fontWeight: 'bold' }}>{x.t}</Text>
+              <Text style={{ fontSize: 14, color: '#4A5568', flex: 1 }}>{x.d}</Text>
+            </Box>
+          ))}
+        </Box>
+        <Text style={{ fontSize: 14, color: '#8B97A8', marginTop: 10 }}>500 响应直接回传 trace_id，前端可一键反查。</Text>
+      </Box>
+
+      <Box style={{ flex: 1.06, height: 424, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 12, padding: 20, flexDirection: 'column' }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+          <FAIcon name='bolt' style={{ fill: '#FFC107', width: 22, height: 22 }} />
+          <Text style={{ fontSize: 21, color: '#0E3F8C', fontWeight: 'bold' }}>Web 骨架 · FastAPI</Text>
+        </Box>
+        <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.5, marginTop: 10 }}>单进程监听 127.0.0.1:8765，端口占用自动顺延；bat 双击即服务。</Text>
+        <Box style={{ flexDirection: 'column', gap: 9, marginTop: 14, flex: 1 }}>
+          {[
+            { a: '/api/stream', b: 'SSE 两段式：delta 预览 → done 定稿' },
+            { a: '/api/status', b: '就绪、检索可用性与预热状态' },
+            { a: '/api/history', b: '会话历史与永久删除安全校验' },
+            { a: '/api/trace', b: '按 trace_id 回看本轮调用树' },
+          ].map((x, i) => (
+            <Box key={i} style={{ background: '#E8EFF8', borderRadius: 8, padding: '10px 12px' }}>
+              <Text style={{ fontSize: 14, color: '#1E4FA8', fontFamily: 'monospace', fontWeight: 'bold' }}>{x.a}</Text>
+              <Text style={{ fontSize: 14, color: '#4A5568', marginTop: 2 }}>{x.b}</Text>
+            </Box>
+          ))}
+        </Box>
+        <Text style={{ fontSize: 14, color: '#8B97A8', marginTop: 10 }}>docs / redoc / openapi 主动关闭，不对外暴露。</Text>
+      </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 592, left: 64, width: 1152, background: '#0E3F8C', borderRadius: 10, padding: '16px 26px', flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+      <FAIcon name='check-circle' style={{ fill: '#FFFFFF', width: 20, height: 20 }} />
+      <Text style={{ fontSize: 19, color: '#FFFFFF', fontWeight: 'bold' }}>单机 · 单进程 · 零运维：预热在后台完成，关闭窗口即停服，数据不出本机</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 678, left: 64, width: 1152, flexDirection: 'row', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 13, color: '#8B97A8' }}>智能宇宙 · 厦门大学人工智能挑战赛</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold' }}>12</Text>
+    </Box>
+  </Box>
+</Slide>

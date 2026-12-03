@@ -1,0 +1,10 @@
+{"trace_id": "tr_241e536c6037490d", "turn_id": "eval-tc01", "session_id": "eval-tool", "started": "2026-11-20T10:33:25.482", "status": "ok", "ms": 41.5, "llm_calls": 0, "tokens": 0, "rag_calls": 0, "events": 5}
+{"trace_id": "tr_58d25697e5544a14", "turn_id": "eval-tc02", "session_id": "eval-tool", "started": "2026-11-20T10:33:25.533", "status": "ok", "ms": 40.3, "llm_calls": 0, "tokens": 0, "rag_calls": 0, "events": 5}
+{"trace_id": "tr_df03b4fa00bb43df", "turn_id": "eval-tc03", "session_id": "eval-tool", "started": "2026-11-20T10:33:25.580", "status": "ok", "ms": 36.7, "llm_calls": 0, "tokens": 0, "rag_calls": 0, "events": 6}
+{"trace_id": "tr_70b5a5778abd4dc3", "turn_id": "eval-tc04", "session_id": "eval-plan", "started": "2026-11-20T10:33:25.626", "status": "ok", "ms": 96.0, "llm_calls": 0, "tokens": 0, "rag_calls": 1, "events": 24}
+{"trace_id": "tr_bd96a764c5684b94", "turn_id": "eval-tc05", "session_id": "eval-plan", "started": "2026-11-20T10:33:25.684", "status": "ok", "ms": 100.9, "llm_calls": 0, "tokens": 0, "rag_calls": 0, "events": 23}
+{"trace_id": "tr_63d1201bd4264e38", "turn_id": "eval-tc06", "session_id": "eval-retry", "started": "2026-11-20T10:33:25.743", "status": "ok", "ms": 94.3, "llm_calls": 0, "tokens": 0, "rag_calls": 1, "events": 34}
+{"trace_id": "tr_aeb68cef89a84b34", "turn_id": "eval-tc07", "session_id": "eval-guard", "started": "2026-11-20T10:33:25.799", "status": "ok", "ms": 82.5, "llm_calls": 0, "tokens": 0, "rag_calls": 1, "events": 17}
+{"trace_id": "tr_ec10561d4b3c4c48", "turn_id": "eval-tc08", "session_id": "eval-degrade", "started": "2026-11-20T10:33:25.849", "status": "ok", "ms": 92.9, "llm_calls": 0, "tokens": 0, "rag_calls": 1, "events": 18}
+{"trace_id": "tr_e82a567797bb498d", "turn_id": "eval-tc09", "session_id": "eval-fast", "started": "2026-11-20T10:33:25.904", "status": "ok", "ms": 42.4, "llm_calls": 0, "tokens": 0, "rag_calls": 0, "events": 6}
+{"trace_id": "tr_eval_tc10", "turn_id": "t_eval_tc10", "session_id": "eval-state", "started": "2026-11-20T10:33:25.933", "status": "ok", "ms": 97.5, "llm_calls": 0, "tokens": 0, "rag_calls": 1, "events": 24}

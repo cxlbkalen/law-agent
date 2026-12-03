@@ -1,0 +1,66 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, fontFamily: 'Source Han Sans SC, Microsoft YaHei, sans-serif' }}>
+  <Box style={{ position: 'relative', width: '100%', height: '100%' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 92, background: '#0E3F8C' }} />
+    <Box style={{ position: 'absolute', top: 30, left: 64, flexDirection: 'row', alignItems: 'center', gap: 18 }}>
+      <Text style={{ fontSize: 34, color: '#FFFFFF', fontWeight: 'bold' }}>入口与上下文</Text>
+      <Box style={{ width: 2, height: 34, background: '#5B8FD6' }} />
+      <Text style={{ fontSize: 17, color: '#B9D2F0' }}>把好关，又不丢事实</Text>
+    </Box>
+    <Box style={{ position: 'absolute', top: 68, right: 64 }}>
+      <Text style={{ fontSize: 15, color: '#9FC0EA' }}>03 / 可信机制与 Agent 体系</Text>
+    </Box>
+
+    <Text style={{ position: 'absolute', top: 108, left: 64, width: 1152, fontSize: 18, color: '#0E3F8C', fontWeight: 'bold' }}>用户输入层：接入 → 归一化 → 内容安全 → 去重</Text>
+    <Box style={{ position: 'absolute', top: 144, left: 64, width: 1152, height: 84, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+      {[
+        { i: 'paperclip', t: '接入', s: '文本/附件/图片' },
+        { i: 'magic', t: '归一化', s: '不丢字·保序·留痕' },
+        { i: 'shield', t: '内容安全', s: '一次调用判 6 类' },
+        { i: 'copy', t: '跨轮去重', s: '重叠系数比对' },
+      ].map((s, k) => (
+        <Box key={k} style={{ flexDirection: 'row', alignItems: 'center' }}>
+          <Box style={{ width: 196, background: '#E8EFF8', border: '1px solid #C9D9EF', borderRadius: 10, padding: '14px 16px', flexDirection: 'row', gap: 12, alignItems: 'center' }}>
+            <FAIcon name={s.i} style={{ fill: '#1E4FA8', width: 22, height: 22 }} />
+            <Box>
+              <Text style={{ fontSize: 18, color: '#0E3F8C', fontWeight: 'bold' }}>{s.t}</Text>
+              <Text style={{ fontSize: 13, color: '#4A5568', marginTop: 3 }}>{s.s}</Text>
+            </Box>
+          </Box>
+          {k < 3 ? <FAIcon name='arrow-right' style={{ fill: '#3D7BD9', width: 20, height: 20 }} /> : null}
+        </Box>
+      ))}
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 238, left: 64, width: 1152, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: '14px 22px', flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+      <FAIcon name='lightbulb' style={{ fill: '#1E4FA8', width: 22, height: 22 }} />
+      <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.5, flex: 1 }}><span style={{ fontWeight: 'bold', color: '#0E3F8C' }}>关键决策：</span>词表从「拦截器」降级为「召回器＋注意力提示」，用一次模型调用同时解决内容安全与领域判定——off_topic 是第六个类别，不额外花钱、不产生第二套口径。</Text>
+    </Box>
+
+    <Text style={{ position: 'absolute', top: 330, left: 64, width: 1152, fontSize: 18, color: '#0E3F8C', fontWeight: 'bold' }}>记忆与上下文：模型每一轮到底看见什么</Text>
+    <Box style={{ position: 'absolute', top: 366, left: 64, width: 1152, flexDirection: 'row', gap: 20 }}>
+      {[
+        { i: 'thumbtack', t: '系统提示词钉死首位', d: 'messages[0] 永远是 system.md 逐字原文——部分端点只认第一条 system；摘要只能拼在正文之后。' },
+        { i: 'layer-group', t: '滚动摘要，分段可反查', d: '最近 5 轮完整保留，出窗即压；每段摘要带独立 id，旧段合并只打标记不删关联，能反查覆盖哪几轮。' },
+        { i: 'history', t: '完整回放，结构修复', d: '还原「提问→工具调用→返回→答复」完整序列；当轮 RAG 原文不回放；残缺消息自动补齐，避免 400。' },
+      ].map((c, k) => (
+        <Box key={k} style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 12, padding: 20, flexDirection: 'column' }}>
+          <Box style={{ width: 42, height: 42, borderRadius: 10, background: '#E8EFF8', justifyContent: 'center', alignItems: 'center' }}>
+            <FAIcon name={c.i} style={{ fill: '#1E4FA8', width: 22, height: 22 }} />
+          </Box>
+          <Text style={{ fontSize: 19, color: '#0E3F8C', fontWeight: 'bold', marginTop: 14 }}>{c.t}</Text>
+          <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.55, marginTop: 10, flex: 1 }}>{c.d}</Text>
+        </Box>
+      ))}
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 592, left: 64, width: 1152, background: '#0E3F8C', borderRadius: 10, padding: '15px 26px', flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+      <FAIcon name='arrow-right' style={{ fill: '#FFC107', width: 20, height: 20 }} />
+      <Text style={{ fontSize: 20, color: '#FFFFFF', fontWeight: 'bold' }}>一轮问答只写一条记忆：子任务不落盘，最终答复才存档——否则滚动摘要会被拆碎</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 678, left: 64, width: 1152, flexDirection: 'row', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 13, color: '#8B97A8' }}>智能宇宙 · 厦门大学人工智能挑战赛</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold' }}>10</Text>
+    </Box>
+  </Box>
+</Slide>

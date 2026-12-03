@@ -1,0 +1,15 @@
+{
+  "servers": [
+    {
+      "name": "wenshucha",
+      "transport": "http",
+      "url": "https://mcp.wenshucha.com/mcp",
+      "headers": {
+        "x-api-key": "${WSC_API_KEY:-wsc_demo_public}"
+      },
+      "timeout": 60,
+      "retries": 2,
+      "max_result_chars": 8000
+    }
+  ]
+}
